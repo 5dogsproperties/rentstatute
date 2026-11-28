@@ -342,9 +342,9 @@ details.usecase[open] summary::after { content: "−"; }
 /* L1: fewer borders. Cards already sit on a second background, so drop the border and use a small vertical shadow. */
 .card, .example, details.usecase, .contact-box { border: 0; box-shadow: 0 1px 3px rgba(20, 50, 79, 0.12), 0 1px 2px rgba(20, 50, 79, 0.08); }
 .usecase-body { border-top: 0; }
-/* L4: the header waitlist link reads as the one button in the header (matches only the mailto link inside .nav). */
-.nav a[href^="mailto:"] { display: inline-block; background: #fff; color: var(--accent-dark); font-weight: 700; padding: 0.1rem 0.7rem; border-radius: 8px; text-decoration: none; }
-.nav a[href^="mailto:"]:hover { background: #e6eef6; color: var(--accent-dark); text-decoration: none; }
+/* L4: the header waitlist link reads as the one button in the header (matches the #waitlist link inside .nav). */
+.nav a[href="#waitlist"], .nav a[href="/#waitlist"] { display: inline-block; background: #fff; color: var(--accent-dark); font-weight: 700; padding: 0.1rem 0.7rem; border-radius: 8px; text-decoration: none; }
+.nav a[href="#waitlist"]:hover, .nav a[href="/#waitlist"]:hover { background: #e6eef6; color: var(--accent-dark); text-decoration: none; }
 /* L5 + U1: on-page contents (built from each page's H2 text) in the right gutter on wide screens; topic jump list on the index. */
 .toc { display: none; }
 @media (min-width: 1240px) {
@@ -364,7 +364,7 @@ details.usecase[open] summary::after { content: "−"; }
   .logo { font-size: 1rem; }
   .nav { gap: 0.25rem 0.6rem; }
   .nav a { font-size: 0.85rem; }
-  .nav a[href^="mailto:"] { padding: 0.1rem 0.5rem; }
+  .nav a[href="#waitlist"], .nav a[href="/#waitlist"] { padding: 0.1rem 0.5rem; }
   .hero { padding: 1.25rem 0 0.5rem; }
   .hero h1 { font-size: 1.55rem; }
   .section { padding: 1.25rem 0; }
@@ -394,10 +394,69 @@ details.usecase[open] summary::after { content: "−"; }
   .site-header { padding: 0.3rem 0; }
   .nav { gap: 0 0.25rem; }
   .nav a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.2rem; }
-  .nav a[href^="mailto:"] { padding: 0 0.5rem; }
+  .nav a[href="#waitlist"], .nav a[href="/#waitlist"] { padding: 0 0.5rem; }
   .toc-m { margin-bottom: 0.5rem; }
   .crumbs a, .site-footer a { display: inline-block; padding: 0.4rem 0; margin: -0.4rem 0; }
   .topic-jump li { margin: 0; }
   .topic-jump a { display: block; padding: 0.4rem 0; }
   .badge { font-size: 0.7rem; letter-spacing: 0.02em; text-transform: none; line-height: 1.35; border-radius: 12px; }
+}
+
+/* Waitlist form (Nov 28 2026 draft). Labels, 44px taps, visible focus. */
+#waitlist { scroll-margin-top: 4.75rem; }
+.waitlist-form { margin: 1rem 0 1.25rem; max-width: 28rem; }
+.waitlist-form .form-field { margin: 0 0 1rem; }
+.waitlist-form label { display: block; font-weight: 700; margin: 0 0 0.35rem; }
+.waitlist-form .optional { font-weight: 400; color: var(--muted); }
+.waitlist-form input[type="text"],
+.waitlist-form input[type="email"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #5a635c;
+  border-radius: var(--radius);
+}
+.waitlist-form .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+}
+.waitlist-form input[type="text"]:focus,
+.waitlist-form input[type="email"]:focus,
+.waitlist-form .btn:focus,
+.waitlist-fallback a:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.waitlist-form .botcheck {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.waitlist-form .h-captcha { margin: 0 0 1rem; }
+.waitlist-thanks {
+  display: none;
+  background: #e6eef6;
+  color: var(--accent-dark);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  margin: 0 0 1rem;
+}
+.waitlist-thanks:target,
+.waitlist-thanks.is-visible { display: block; }
+#waitlist-thanks:target ~ .waitlist-form { display: none; }
+.waitlist-fallback { font-size: 0.92rem; }
+.waitlist-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }

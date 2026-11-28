@@ -413,3 +413,15 @@ details.usecase[open] summary::after { content: "−"; }
   .topic-jump a { display: block; padding: 0.4rem 0; }
   .badge { font-size: 0.7rem; letter-spacing: 0.02em; text-transform: none; line-height: 1.35; border-radius: 12px; }
 }
+
+/* Round 4 (Nov 28 2026): /oklahoma/ only. The OSCN gloss under the lede
+   stopped the lede from matching .hero .lede:last-child, so it picked up
+   the 1.5rem bottom margin plus default <p> margins (~80px at 1280).
+   Restore the tight lede gap and compact the gloss so the first key-rules
+   card stays at or above the 1280 fold. No wording change. */
+.ok-index-hero { padding-bottom: 0.25rem; }
+.ok-index-hero .lede { margin-bottom: 0.25rem; }
+.ok-index-hero .lede + .muted {
+  margin: 0;
+  line-height: 1.35;
+}

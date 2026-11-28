@@ -61,6 +61,18 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo img {
+  display: block;
+  height: 26px;
+  width: auto;
+  flex-shrink: 0;
+  /* Keep the logo box the same height as the old text mark (1.1rem × line-height 1.55). The 26px image is slightly taller than that box on phones (~24.8px) and slightly shorter on desktop (~27.3px). */
+  margin-block: calc((1lh - 26px) / 2);
 }
 
 .logo span { font-weight: 400; opacity: 0.85; }

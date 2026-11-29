@@ -483,3 +483,7 @@ details.usecase[open] summary::after { content: "−"; }
   margin: 0;
   line-height: 1.35;
 }
+
+/* Reviewer line (draft): small muted byline under the page h1, same muted color as .muted. Scoped to .rev-line only. */
+.rev-line { font-size: 0.85rem; line-height: 1.4; color: var(--muted); margin: 0 0 0.75rem; }
+@media (max-width: 559px) { .rev-line { font-size: 0.8rem; line-height: 1.3; margin-bottom: 0.5rem; } }

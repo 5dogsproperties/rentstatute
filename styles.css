@@ -487,3 +487,11 @@ details.usecase[open] summary::after { content: "−"; }
 /* Reviewer line (draft): small muted byline under the page h1, same muted color as .muted. Scoped to .rev-line only. */
 .rev-line { font-size: 0.85rem; line-height: 1.4; color: var(--muted); margin: 0 0 0.75rem; }
 @media (max-width: 559px) { .rev-line { font-size: 0.8rem; line-height: 1.3; margin-bottom: 0.5rem; } }
+/* Header: at 356-377px (Android 360, iPhone 375) the four nav items were 3px (375) to 22px (356) too wide for the row, so "Join waitlist" wrapped onto its own third row (header 106px). A smaller gap and 0.8rem text keep them on one row (header 76px). 378px and wider are unchanged. */
+@media (min-width: 356px) and (max-width: 377px) { .nav { gap: 0 0.15rem; } .nav a { font-size: 0.8rem; } }
+
+/* Eviction-timeline day-count table: under 345px the 3-column auto table's min-width is 329px, so with the 16px wrap inset its right edge is 345 and the page scrolls sideways (345 vs 320). Force the table to the wrap width and let long tokens wrap. 350px and wider already fit and stay unchanged. */
+@media (max-width: 349px) {
+  table.statute-days { width: 100%; max-width: 100%; table-layout: fixed; }
+  table.statute-days th, table.statute-days td { overflow-wrap: anywhere; }
+}

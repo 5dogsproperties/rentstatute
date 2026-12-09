@@ -519,3 +519,16 @@ main#top{scroll-margin-top:54px}
 @media (max-width:559px){main#top{scroll-margin-top:74px}}
 @media (max-width:377px){main#top{scroll-margin-top:76px}}
 @media (max-width:355px){main#top{scroll-margin-top:106px}}
+
+/* Dec 8 draft (not live): eviction-timeline day-count table stacks below 560px, one block per row: step in bold, statute text full width, source under it with a visible "Source:" cue.
+   The header row is moved off-screen (not display:none), so it stays in the accessibility tree. display:block on table parts can drop table semantics in some browsers,
+   so the table carries explicit role="table/rowgroup/row/columnheader/cell" in the HTML. The "Source: " cue uses alt text "" so screen readers don't hear it twice
+   (the column header already says Source); browsers without alt-text support use the plain content line above it. 560px and wider are unchanged. */
+@media (max-width:559px){
+  table.statute-days thead{position:absolute;left:-9999px}
+  table.statute-days,table.statute-days tbody,table.statute-days tr,table.statute-days td{display:block;width:100%}
+  table.statute-days tr{padding:.75rem 0;border-bottom:1px solid var(--border)}
+  table.statute-days td{padding:.1rem 0;border:0}
+  table.statute-days td:first-child{font-weight:700}
+  table.statute-days td:last-child::before{content:"Source: ";content:"Source: " / "";color:var(--muted)}
+}

@@ -532,3 +532,23 @@ main#top{scroll-margin-top:54px}
   table.statute-days td:first-child{font-weight:700}
   table.statute-days td:last-child::before{content:"Source: ";content:"Source: " / "";color:var(--muted)}
 }
+
+/* Dec 8 draft (not live): phone hero spacing so the first H2 comes up sooner at 390 (target: first H2 bottom at or under 620 on every page; iPropertyManagement is 635).
+   Layout and type only, under 560px only. No wording change, nothing hidden, removed or reordered; header, breakpoints, scroll margins and the day-count table rules above are untouched.
+   Lede 1rem/1.4 (16px), H1 1.375rem (22px), section H2 1.2rem (19.2px) with tighter line-height; smaller hero gaps; badge as a block box so its line box adds no strut;
+   home pills 0.875rem (14px) so they fit on two rows; hero buttons stay 45px tall; contents box keeps its 40px summary. */
+@media (max-width:559px){
+  .hero{padding-top:.5rem}
+  .hero .badge{display:block;width:fit-content;margin-bottom:.5rem}
+  .hero h1{font-size:1.375rem;line-height:1.15;margin-bottom:.5rem}
+  .hero .rev-line{line-height:1.25;margin-bottom:.4rem}
+  .hero .lede{font-size:1rem;line-height:1.4;margin-bottom:.75rem}
+  .hero .wrap > p.muted:last-child{margin-top:0;margin-bottom:0;line-height:1.3}
+  .hero .who{margin-bottom:1rem}
+  .hero .who li{font-size:.875rem;padding:.3rem .6rem}
+  .hero .btn-row{gap:.5rem}
+  .hero .btn{padding:.6rem 1.1rem}
+  .hero + .section{padding-top:.5rem}
+  .toc-m{margin-top:0;margin-bottom:.25rem}
+  .section h2{font-size:1.2rem;line-height:1.25}
+}

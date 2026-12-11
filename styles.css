@@ -496,7 +496,7 @@ details.usecase[open] summary::after { content: "−"; }
   table.statute-days th, table.statute-days td { overflow-wrap: anywhere; }
 }
 
-/* Dec 8 draft (not live): contents-link jumps must clear the sticky header. Research's corrected CSS (rs-live-grade-2026-12-08.md, catch 3), verbatim.
+/* Dec 8: contents-link jumps must clear the sticky header. Research's corrected CSS (rs-live-grade-2026-12-08.md, catch 3), verbatim.
    Header height by width (Research 1 px sweep, 22 pages): 106 at 320-355, 76 at 356-377, 74 at 378-559, 94 at 560-678, 54 from 679 up.
    Scroll margin = header height of the band. #waitlist has its own id rule (4.75rem = 76px) that beats section[id], so it is restated only where it falls short. */
 section[id]{scroll-margin-top:54px}
@@ -507,7 +507,7 @@ section[id]{scroll-margin-top:54px}
 @media (min-width:560px) and (max-width:678px){#waitlist{scroll-margin-top:94px}}
 @media (max-width:355px){#waitlist{scroll-margin-top:106px}}
 
-/* Dec 8 draft (not live): "Skip to main content" link, like the Hub's (WCAG 2.2 SC 2.4.1 Bypass Blocks). Fixed and moved off-screen until it has
+/* Dec 8: "Skip to main content" link, like the Hub's (WCAG 2.2 SC 2.4.1 Bypass Blocks). Fixed and moved off-screen until it has
    keyboard focus, so it adds no height and moves nothing at scroll 0. White pill with dark-green text and border (#1b4332 on #fff = 11.1:1), readable over the
    dark header and the light page. HTML change on each page: one link after <body>, tabindex="-1" on <main id="top">. */
 .skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100; transform: translateY(-250%); background: #fff; color: #1b4332; font-weight: 700; font-size: 1rem; line-height: 1.3; padding: 0.7rem 1.1rem; border: 2px solid #1b4332; border-radius: 999px; text-decoration: none; }
@@ -520,7 +520,7 @@ main#top{scroll-margin-top:54px}
 @media (max-width:377px){main#top{scroll-margin-top:76px}}
 @media (max-width:355px){main#top{scroll-margin-top:106px}}
 
-/* Dec 8 draft (not live): eviction-timeline day-count table stacks below 560px, one block per row: step in bold, statute text full width, source under it with a visible "Source:" cue.
+/* Dec 8: eviction-timeline day-count table stacks below 560px, one block per row: step in bold, statute text full width, source under it with a visible "Source:" cue.
    The header row is moved off-screen (not display:none), so it stays in the accessibility tree. display:block on table parts can drop table semantics in some browsers,
    so the table carries explicit role="table/rowgroup/row/columnheader/cell" in the HTML. The "Source: " cue uses alt text "" so screen readers don't hear it twice
    (the column header already says Source); browsers without alt-text support use the plain content line above it. 560px and wider are unchanged. */
@@ -533,7 +533,7 @@ main#top{scroll-margin-top:54px}
   table.statute-days td:last-child::before{content:"Source: ";content:"Source: " / "";color:var(--muted)}
 }
 
-/* Dec 8 draft (not live): phone hero spacing so the first H2 comes up sooner at 390 (target: first H2 bottom at or under 620 on every page; iPropertyManagement is 635).
+/* Dec 8: phone hero spacing so the first H2 comes up sooner at 390 (target: first H2 bottom at or under 620 on every page; iPropertyManagement is 635).
    Layout and type only, under 560px only. No wording change, nothing hidden, removed or reordered; header, breakpoints, scroll margins and the day-count table rules above are untouched.
    Lede 1rem/1.4 (16px), H1 1.375rem (22px), section H2 1.2rem (19.2px) with tighter line-height; smaller hero gaps; badge as a block box so its line box adds no strut;
    home pills 0.875rem (14px) so they fit on two rows; hero buttons stay 45px tall; contents box keeps its 40px summary. */
@@ -582,3 +582,6 @@ body{overflow-wrap:break-word}
 .section .wrap > p:not(.notice):not(.waitlist-thanks),.section .wrap > ul,.section .wrap > ol{max-width:60ch}
 /* 4. Topic-page short answer: the 3 hero-lede pages use the same ink, size and measure as the Quick-answer pages. */
 .hero:not(.ok-index-hero) .rev-line + .lede{font-size:1.05rem;line-height:1.55;color:var(--ink);max-width:60ch}
+/* Dec 11 Pass 3 looks round: keep body-prose dates on one line; size the off-screen form honeypot box to 24px so no target under 24px. Layout only; no wording, citations, dates or skip-link change. */
+.date-nowrap{white-space:nowrap}
+.waitlist-form .botcheck{width:24px;height:24px}

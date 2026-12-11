@@ -552,3 +552,23 @@ main#top{scroll-margin-top:54px}
   .toc-m{margin-top:0;margin-bottom:.25rem}
   .section h2{font-size:1.2rem;line-height:1.25}
 }
+
+/* Dec 11 looks round toward A+. Layout and type only; no wording, citations, dates or skip-link change.
+   1. Header at 560-678px was 94px (logo row + nav row) while phones (378-559) are 74px and desktop is 54px. Use the phone header sizes up to 678px:
+      2 rows (74px) at 560-607 and 1 row (about 45px) at 608-678 in Chrome; the scroll margins for that band follow the taller 74px case so contents jumps clear it either way. */
+@media (min-width:560px) and (max-width:678px){
+  .site-header{padding:.3rem 0}
+  .site-header .wrap{gap:.3rem 1rem}
+  .logo{font-size:1rem}
+  .nav{gap:0 .25rem}
+  .nav a{font-size:.85rem;display:inline-flex;align-items:center;min-height:32px;padding:0 .2rem}
+  .nav a[href="#waitlist"],.nav a[href="/#waitlist"]{padding:0 .5rem}
+  section[id]{scroll-margin-top:74px}
+  main#top{scroll-margin-top:74px}
+  #waitlist{scroll-margin-top:4.75rem}
+}
+/* 2. Criminal-activity and domestic-violence pages: the hero ends with the "Informational, not legal advice" notice, whose 1.25rem bottom margin left a
+      28px empty band above the contents box / first section. Only these two pages end their hero with a notice. */
+.hero .notice:last-child{margin-bottom:.5rem}
+/* 3. WCAG 1.4.12 text spacing: a long unbroken token (an email address in the home FAQ) pushed home 36px wide at 320px. Break a token only when it would overflow. */
+body{overflow-wrap:break-word}

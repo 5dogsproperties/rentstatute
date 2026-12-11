@@ -572,3 +572,13 @@ main#top{scroll-margin-top:54px}
 .hero .notice:last-child{margin-bottom:.5rem}
 /* 3. WCAG 1.4.12 text spacing: a long unbroken token (an email address in the home FAQ) pushed home 36px wide at 320px. Break a token only when it would overflow. */
 body{overflow-wrap:break-word}
+
+/* Dec 11 looks round 2 toward A+. Layout and type only; no wording, citations, dates or skip-link change. */
+/* 1. Badge: keep each date on one line (it was breaking at its hyphens on phones). */
+.badge-date{white-space:nowrap}
+/* 2. Statute tables scroll inside their own box when WCAG 1.4.12 text spacing makes them wider than a 320px screen, so the page itself never scrolls sideways. Normal rendering is unchanged. */
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 3. Prose measure: about 65 to 75 characters per line on desktop. Tables, notices, cards, the waitlist confirmation and the contents list keep the full column. */
+.section .wrap > p:not(.notice):not(.waitlist-thanks),.section .wrap > ul,.section .wrap > ol{max-width:60ch}
+/* 4. Topic-page short answer: the 3 hero-lede pages use the same ink, size and measure as the Quick-answer pages. */
+.hero:not(.ok-index-hero) .rev-line + .lede{font-size:1.05rem;line-height:1.55;color:var(--ink);max-width:60ch}

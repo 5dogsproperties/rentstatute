@@ -585,3 +585,6 @@ body{overflow-wrap:break-word}
 /* Dec 11 Pass 3 looks round: keep body-prose dates on one line; size the off-screen form honeypot box to 24px so no target under 24px. Layout only; no wording, citations, dates or skip-link change. */
 .date-nowrap{white-space:nowrap}
 .waitlist-form .botcheck{width:24px;height:24px}
+/* Dec 14 Pass 4 looks round. Layout only; no wording, citations, dates or skip-link change.
+   Header "Join waitlist" pill at 320-678px: the phone rule makes nav links inline-flex (32px tall, text centred), but the pill's own, more specific rule kept it inline-block, so its text sat 5.5-7px above centre and the header was 3-5px taller. Centre it like the other links. */
+@media (max-width:678px){.nav a[href="#waitlist"],.nav a[href="/#waitlist"]{display:inline-flex;align-items:center}}

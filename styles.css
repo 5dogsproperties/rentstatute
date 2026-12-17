@@ -1,590 +1,461 @@
-/* OK Landlord Hub — shared mobile-friendly styles */
-:root {
-  --ink: #1a1f1c;
-  --muted: #5a635c;
-  --bg: #f7f5f0;
-  --card: #ffffff;
-  --accent: #2d6a4f;
-  --accent-dark: #1b4332;
-  --border: #e0ddd4;
-  --warn: #7a5c00;
-  --warn-bg: #fff8e1;
-  --radius: 10px;
-  --max: 720px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* RentStatute — Unified Editorial Oklahoma Design System + Print Views */
+:root{
+  --paper:#FAF8F4;
+  --paper-2:#F3EFE6;
+  --card:#FFFFFF;
+  --line:#E2DCD0;
+  --line-2:#D3CBBB;
+  --ink:#141C18;
+  --ink-2:#45524B;
+  --muted:#45524B;
+  --green:#1B4332;
+  --green-d:#133124;
+  --green-tint:#E8F0EA;
+  --accent:#1B4332;
+  --accent-dark:#133124;
+  --gold:#C5922E;
+  --gold-ink:#7C5810;
+  --gold-tint:#FBF3DF;
+  --warn:#5C4109;
+  --warn-bg:#FBF3DF;
+  --border:#E2DCD0;
+  --bg:#FAF8F4;
+  --serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font:var(--sans);
+  --r:14px;
+  --r-sm:9px;
+  --radius:14px;
+  --max:760px;
+  --max-wide:1200px;
+  --shadow:0 1px 0 rgba(20,28,24,.04),0 8px 24px -12px rgba(20,28,24,.14);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--ink);
-  background: var(--bg);
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16.5px/1.62 var(--sans);
+  font-feature-settings:"cv11","ss01";
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
 }
+img,svg{max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--green-d);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 
-a { color: var(--accent); }
-a:hover { color: var(--accent-dark); }
+/* Universal anchor offset for sticky masthead */
+[id]{scroll-margin-top:84px}
+main[id]:focus{outline:none}
 
-img { max-width: 100%; height: auto; }
-
-.wrap {
-  width: min(100% - 2rem, var(--max));
-  margin-inline: auto;
+/* Skip link */
+.skip-link,.skip{
+  position:absolute;left:-9999px;top:8px;
+  background:var(--ink);color:#fff;
+  padding:8px 14px;border-radius:8px;
+  font-weight:600;text-decoration:none;z-index:100;
 }
+.skip-link:focus,.skip:focus{left:12px;color:#fff}
 
-/* Header */
-.site-header {
-  background: var(--accent-dark);
-  color: #fff;
-  padding: 0.85rem 0;
-  position: sticky;
-  top: 0;
-  z-index: 20;
+/* Layout wraps */
+.wrap{width:min(100% - 2.5rem, var(--max));margin-inline:auto}
+.util .wrap,.mast .wrap,.site-footer .wrap{max-width:var(--max-wide);width:100%;padding:0 28px}
+
+/* Sister-brand top utility switcher */
+.util{background:var(--green-d);color:#E9EFEA;font-size:13px}
+.util .wrap{display:flex;align-items:center;gap:6px;min-height:38px}
+.util a{
+  color:#E9EFEA;text-decoration:none;
+  padding:6px 10px;border-radius:999px;
+  display:inline-flex;gap:7px;align-items:center;white-space:nowrap;
 }
+.util a:hover{background:rgba(255,255,255,.08);color:#fff}
+.util a[aria-current]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.util .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex-shrink:0}
+.util .sep{opacity:.45}
 
-.site-header .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
+/* Sticky Editorial Masthead */
+.mast{
+  background:rgba(250,248,244,.95);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40;
 }
-
-.logo {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.mast .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand:hover{color:var(--ink)}
+.brand b{font:700 21px/1 var(--serif);letter-spacing:-.01em}
+.brand small{
+  font:500 11px/1 var(--mono);color:var(--ink-2);
+  letter-spacing:.04em;text-transform:uppercase;
+  border-left:1px solid var(--line-2);padding-left:10px;
 }
-
-.logo img {
-  display: block;
-  height: 26px;
-  width: auto;
-  flex-shrink: 0;
-  /* Keep the logo box the same height as the old text mark (1.1rem × line-height 1.55). The 26px image is slightly taller than that box on phones (~24.8px) and slightly shorter on desktop (~27.3px). */
-  margin-block: calc((1lh - 26px) / 2);
+.mast-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.mast-nav a{
+  color:var(--ink);text-decoration:none;
+  font-weight:500;font-size:15px;
+  padding:8px 12px;border-radius:8px;white-space:nowrap;
 }
+.mast-nav a:hover{background:var(--paper-2);color:var(--green-d)}
+.mast-nav a[aria-current="page"]{background:var(--green-tint);color:var(--green-d);font-weight:600}
 
-.logo span { font-weight: 400; opacity: 0.85; }
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Subtle Print button */
+.print-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:8px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
 }
+.print-btn:hover{background:var(--paper-2);border-color:var(--green);color:var(--green-d)}
+.print-btn svg{flex-shrink:0}
 
-.nav a {
-  color: #e8f5e9;
-  text-decoration: none;
-  font-size: 0.95rem;
+/* Mobile 1-row menu (native details, zero JS) */
+.mob-menu{display:none;position:relative}
+.mob-menu summary{
+  list-style:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
 }
+.mob-menu summary::-webkit-details-marker{display:none}
+.mob-menu-panel{
+  position:absolute;right:0;top:calc(100% + 8px);
+  min-width:210px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 12px 32px -12px rgba(20,28,24,.28);
+  padding:8px;display:flex;flex-direction:column;gap:2px;z-index:60;
+}
+.mob-menu-panel a{
+  color:var(--ink);text-decoration:none;
+  padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;
+}
+.mob-menu-panel a:hover,.mob-menu-panel a[aria-current="page"]{background:var(--green-tint);color:var(--green-d)}
+.mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+@media (min-width:761px){.mast-actions{margin-left:8px}}
 
-.nav a:hover,
-.nav a[aria-current="page"] {
-  color: #fff;
-  text-decoration: underline;
-}
+/* Print-only header (hidden on screen) */
+.print-meta{display:none}
+
+/* Typography */
+h1,h2,h3,h4{font-family:var(--serif);font-optical-sizing:auto;color:var(--ink);letter-spacing:-.015em}
+h1{font-weight:600;line-height:1.14}
+h2{font-weight:600;line-height:1.22}
+h3{font-weight:600;line-height:1.28}
 
 /* Hero */
-.hero {
-  padding: 2.5rem 0 2rem;
+.hero{
+  padding:2.25rem 0 1.25rem;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%);
 }
-
-.hero h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 5vw, 2.35rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+.crumbs{
+  font:500 13px/1.4 var(--mono);
+  color:var(--ink-2);
+  margin:0 0 0.85rem !important;
 }
+.crumbs a{color:var(--green);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumb-current{color:var(--ink);font-weight:600}
 
-.hero .lede {
-  font-size: 1.15rem;
-  color: var(--muted);
-  margin: 0 0 1.5rem;
-  max-width: 38rem;
+.badge{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.35rem;
+  font:500 12.5px/1.35 var(--mono);
+  letter-spacing:.02em;
+  color:var(--green-d);
+  background:var(--green-tint);
+  border:1px solid rgba(27,67,50,.18);
+  padding:0.35rem 0.75rem;
+  border-radius:999px;
+  margin-bottom:0.85rem;
 }
+.badge a{color:var(--green-d);font-weight:600;text-decoration:underline}
+.badge-date,.date-nowrap{white-space:nowrap}
 
-.who {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.75rem;
-  padding: 0;
-  list-style: none;
+.hero h1{
+  margin:0 0 0.85rem;
+  font-size:clamp(1.75rem, 4.2vw, 2.55rem);
+  color:var(--ink);
 }
+.rev-line{
+  font-size:0.9rem;line-height:1.45;color:var(--ink-2);
+  margin:0 0 0.9rem;
+  padding-left:0.85rem;
+  border-left:2px solid var(--gold);
+}
+.hero .lede{
+  font-size:1.1rem;line-height:1.6;
+  color:var(--ink);
+  margin:0 0 1rem;
+  max-width:62ch;
+}
+.hero .lede:last-child{margin-bottom:0.25rem}
+.hero cite{font-style:normal;font-family:var(--mono);font-size:0.85rem;color:var(--ink-2)}
+.hero cite a{color:var(--green);font-weight:500}
 
-.who li {
-  background: #e8f0eb;
-  color: var(--accent-dark);
-  font-size: 0.9rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+.who{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.who li{
+  background:var(--green-tint);color:var(--green-d);
+  font:500 0.88rem/1.3 var(--sans);
+  padding:0.35rem 0.8rem;border-radius:999px;
+  border:1px solid rgba(27,67,50,.14);
 }
 
 /* Buttons */
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #fff !important;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 0.7rem 1.25rem;
-  border-radius: var(--radius);
-  border: none;
-  cursor: pointer;
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;
+  background:var(--green);color:#fff !important;
+  text-decoration:none;font:600 0.95rem/1.2 var(--sans);
+  padding:0.75rem 1.3rem;border-radius:var(--r-sm);border:1px solid var(--green);
+  cursor:pointer;transition:background .15s,border-color .15s;
 }
-
-.btn:hover { background: var(--accent-dark); }
-
-.btn-outline {
-  background: transparent;
-  color: var(--accent) !important;
-  border: 2px solid var(--accent);
-}
-
-.btn-outline:hover {
-  background: var(--accent);
-  color: #fff !important;
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
+.btn:hover{background:var(--green-d);border-color:var(--green-d);color:#fff !important}
+.btn-outline{background:var(--card);color:var(--green) !important;border:1.5px solid var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff !important}
+.btn-row{display:flex;flex-wrap:wrap;gap:0.75rem}
 
 /* Sections */
-.section {
-  padding: 1.75rem 0;
+.section{padding:1.85rem 0}
+.section.lead{padding-top:1.35rem}
+.section + .section{border-top:1px solid var(--line)}
+.section h2{
+  margin:0 0 0.85rem;
+  font-size:clamp(1.3rem, 2.5vw, 1.65rem);
+  color:var(--ink);
+}
+.section h3{margin:1.35rem 0 0.5rem;font-size:1.15rem;color:var(--ink)}
+.section p{margin:0 0 1rem;color:var(--ink)}
+.section ul,.section ol{margin:0 0 1.1rem;padding-left:1.35rem}
+.section li{margin-bottom:0.45rem}
+.section .wrap > p:not(.notice):not(.waitlist-thanks),.section .wrap > ul,.section .wrap > ol{max-width:65ch}
+.muted{color:var(--ink-2)}
+
+/* Cards & grids */
+.card-grid{display:grid;gap:1rem;margin:1.25rem 0}
+@media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.2rem 1.3rem;
+  box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 0.45rem;font-size:1.1rem}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--green)}
+.card p{margin:0;font-size:0.95rem;color:var(--ink-2)}
+
+/* Callouts & Notices */
+.notice{
+  background:var(--gold-tint);
+  border:1px solid rgba(197,146,46,.45);
+  border-left:4px solid var(--gold);
+  color:var(--warn);
+  padding:1rem 1.15rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  font-size:0.94rem;line-height:1.55;
+  margin:1.35rem 0;
+}
+.notice a{color:var(--green-d);font-weight:600}
+
+.example{
+  background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--green);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:1.15rem 1.25rem;margin:1.15rem 0;
+  font-size:0.96rem;box-shadow:var(--shadow);
+}
+.example .q{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:0 0 0.5rem;color:var(--ink)}
+.example cite{display:block;margin-top:0.65rem;font-style:normal;font-family:var(--mono);font-size:0.82rem;color:var(--ink-2)}
+
+.local-notes{
+  background:var(--green-tint);border:1px solid rgba(27,67,50,.18);
+  border-radius:var(--r-sm);padding:0.95rem 1.1rem;
+  margin-top:1rem;font-size:0.94rem;color:var(--ink);
+}
+.local-notes strong{display:block;margin-bottom:0.35rem;color:var(--green-d)}
+
+/* Numbered Steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.15rem 0}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1rem}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:0.1rem;
+  width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--green);color:#fff;
+  font:600 0.88rem/1 var(--mono);
+  display:flex;align-items:center;justify-content:center;
 }
 
-.section h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
+/* Tables */
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.25rem 0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:0.94rem;background:var(--card)}
+th,td{padding:0.75rem 0.9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{
+  background:var(--paper-2);
+  font:600 0.82rem/1.3 var(--mono);
+  letter-spacing:.03em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+tr:last-child td{border-bottom:0}
+@media (max-width:559px){
+  table.statute-days,table.statute-days tbody,table.statute-days tr,table.statute-days td{display:block;width:100%}
+  table.statute-days thead{display:none}
+  table.statute-days tr{padding:0.75rem 0.9rem;border-bottom:1px solid var(--line)}
+  table.statute-days td{padding:0.15rem 0;border:0}
+  table.statute-days td:first-child{font-weight:700;color:var(--ink)}
+  table.statute-days td:last-child::before{content:"Source: ";color:var(--ink-2);font-family:var(--mono);font-size:0.82rem}
 }
 
-.section p { margin: 0 0 1rem; color: var(--ink); }
-
-.muted { color: var(--muted); }
-
-/* Cards / use cases */
-.card-grid {
-  display: grid;
-  gap: 0.85rem;
-  margin: 1.25rem 0;
+/* Usecase & FAQ details */
+details.usecase{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);margin-bottom:0.85rem;
+  box-shadow:0 1px 0 rgba(20,28,24,.03);
 }
-
-@media (min-width: 560px) {
-  .card-grid { grid-template-columns: 1fr 1fr; }
+details.usecase summary{
+  cursor:pointer;padding:1rem 1.2rem;
+  font-weight:600;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
 }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.1rem 1.15rem;
+details.usecase summary::-webkit-details-marker{display:none}
+details.usecase summary::after{
+  content:"+";font:500 1.25rem/1 var(--mono);color:var(--green);flex-shrink:0;
 }
-
-.card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
+details.usecase[open] summary::after{content:"−"}
+.usecase-body{padding:0 1.2rem 1.25rem;border-top:1px solid var(--line)}
+.usecase-body > p{margin:0.9rem 0 0.7rem;color:var(--ink-2);font-size:0.96rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.15rem 1.3rem;margin-bottom:0.95rem;
 }
+.faq-item h2,.faq-item h3{margin:0 0 0.5rem;font-size:1.12rem}
+.faq-item p:last-child{margin-bottom:0}
 
-.card h3 a {
-  color: var(--ink);
-  text-decoration: none;
+/* Desktop floating TOC & Mobile TOC dropdown */
+.toc{display:none}
+@media (min-width:1240px){
+  .toc{
+    display:block;position:fixed;top:120px;
+    left:calc(50% + 408px);width:210px;
+    max-height:calc(100vh - 120px);overflow-y:auto;
+    font-size:0.84rem;line-height:1.4;
+  }
+  .toc ol{list-style:none;margin:0;padding:0 0 0 0.9rem;border-left:2px solid var(--line-2)}
+  .toc li{margin:0 0 0.55rem}
+  .toc a{color:var(--ink-2);text-decoration:none}
+  .toc a:hover{color:var(--green);text-decoration:underline}
 }
-
-.card h3 a:hover { color: var(--accent); }
-
-.card p {
-  margin: 0;
-  font-size: 0.95rem;
-  color: var(--muted);
+.toc-m{
+  width:min(100% - 2.5rem, var(--max));
+  margin:1rem auto 0;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-sm);box-shadow:var(--shadow);
 }
-
-/* Use-case details (directory) */
-details.usecase {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 0.75rem;
+.toc-m summary{
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  min-height:44px;padding:0 1rem;
+  font:600 0.92rem/1.2 var(--sans);color:var(--green-d);list-style:none;
 }
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(--green)}
+.toc-m[open] summary::after{content:"−"}
+.toc-m ol{list-style:none;margin:0;padding:0 1rem 0.75rem;font-size:0.93rem;border-top:1px solid var(--line)}
+.toc-m li a{display:block;padding:0.45rem 0;color:var(--green);text-decoration:none}
+.toc-m li a:hover{text-decoration:underline}
+@media (min-width:1240px){.toc-m{display:none}}
 
-details.usecase summary {
-  cursor: pointer;
-  padding: 1rem 1.15rem;
-  font-weight: 700;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
+/* Waitlist form (root index.html) */
+.waitlist-form{margin:1.1rem 0 1.35rem;max-width:30rem}
+.waitlist-form .form-field{margin:0 0 1rem}
+.waitlist-form label{display:block;font-weight:600;font-size:0.95rem;margin:0 0 0.35rem;color:var(--ink)}
+.waitlist-form .optional{font-weight:400;color:var(--ink-2)}
+.waitlist-form input[type="email"],.waitlist-form input[type="text"],.waitlist-form textarea{
+  width:100%;min-height:44px;padding:0.65rem 0.85rem;
+  font:inherit;color:var(--ink);background:var(--card);
+  border:1.5px solid var(--line-2);border-radius:var(--r-sm);
 }
-
-details.usecase summary::-webkit-details-marker { display: none; }
-
-details.usecase summary::after {
-  content: "+";
-  font-weight: 400;
-  font-size: 1.25rem;
-  color: var(--muted);
-  flex-shrink: 0;
+.waitlist-form input:focus,.waitlist-form textarea:focus{border-color:var(--green)}
+.waitlist-form .botcheck{position:absolute;left:-9999px;width:24px;height:24px}
+.waitlist-thanks{
+  background:var(--green-tint);border:1px solid rgba(27,67,50,.28);
+  color:var(--green-d);padding:0.95rem 1.1rem;border-radius:var(--r-sm);font-weight:500;
 }
-
-details.usecase[open] summary::after { content: "−"; }
-
-.usecase-body {
-  padding: 0 1.15rem 1.25rem;
-  border-top: 1px solid var(--border);
-}
-
-.usecase-body > p {
-  margin: 1rem 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-
-.usecase-body h4 {
-  margin: 1.1rem 0 0.35rem;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent-dark);
-}
-
-.usecase-body ul {
-  margin: 0.25rem 0 0;
-  padding-left: 1.2rem;
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-
-.usecase-body li { margin-bottom: 0.25rem; }
-
-.local-notes {
-  background: #f0f4f1;
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  margin-top: 1rem;
-  font-size: 0.92rem;
-}
-
-.local-notes strong { display: block; margin-bottom: 0.35rem; }
-
-/* Notice */
-.notice {
-  background: var(--warn-bg);
-  border-left: 4px solid #c9a227;
-  color: var(--warn);
-  padding: 0.85rem 1rem;
-  border-radius: 0 8px 8px 0;
-  font-size: 0.92rem;
-  margin: 1.25rem 0;
-}
-
-/* Sponsorship */
-.sponsor-list {
-  margin: 1rem 0;
-  padding-left: 1.2rem;
-}
-
-.sponsor-list li { margin-bottom: 0.5rem; }
-
-.contact-box {
-  background: var(--card);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-top: 1.5rem;
-}
-
-.contact-box code {
-  background: #eee;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
+.waitlist-fallback{font-size:0.92rem;color:var(--ink-2)}
 
 /* Footer */
-.site-footer {
-  margin-top: 2.5rem;
-  padding: 1.5rem 0 2rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
-  color: var(--muted);
+.site-footer{
+  margin-top:2.5rem;padding:1.75rem 0 2.25rem;
+  border-top:1px solid var(--line);
+  background:var(--paper-2);
+  font-size:0.88rem;color:var(--ink-2);
 }
+.site-footer a{color:var(--green);text-decoration:none}
+.site-footer a:hover{text-decoration:underline;color:var(--green-d)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:0.6rem 1.5rem;justify-content:space-between;align-items:center}
 
-.site-footer a { color: var(--muted); }
+/* Responsive (1-row mobile header at <=760px) */
+@media (max-width:760px){
+  .wrap{width:min(100% - 2rem, var(--max))}
+  .util .wrap,.mast .wrap,.site-footer .wrap{padding:0 18px}
+  .util .label-long{display:none}
+  .mast .wrap{height:55px;gap:10px}
+  .brand b{font-size:19px}
+  .brand small{display:none}
+  .mast-nav{display:none}
+  .mob-menu{display:block}
+  .print-btn .print-label{display:none}
+  .print-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:10px}
+  [id]{scroll-margin-top:74px}
+  .hero{padding:1.4rem 0 1rem}
+  .hero h1{font-size:1.55rem}
+  .toc-m{width:min(100% - 2rem, var(--max))}
+  .section{padding:1.35rem 0}
+}
+@media (max-width:480px){
+  .util{font-size:12.5px}
+  .util .wrap{gap:2px}
+  .util a{padding:6px 8px}
+}
+@media (max-width:360px){
+  .util a{padding:6px 6px}
+  .brand b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.site-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  justify-content: space-between;
+/* Clean @media print views */
+@page{margin:0.65in}
+@media print{
+  .util,.mast,.skip-link,.skip,.toc,.toc-m,.print-btn,.mob-menu,.btn-row,.waitlist-form,#waitlist,.site-footer{display:none !important}
+  body{background:#fff !important;color:#000 !important;font:400 10.5pt/1.45 var(--sans) !important}
+  .wrap{width:100% !important;max-width:none !important;padding:0 !important;margin:0 !important}
+  .print-meta{
+    display:block !important;
+    border-bottom:1.5pt solid #000;
+    padding-bottom:8pt;margin-bottom:14pt;
+    color:#000 !important;
+  }
+  .print-meta .pm-brand{font:700 10pt/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+  .print-meta .pm-title{font:700 14pt/1.2 var(--serif);margin:3pt 0 4pt}
+  .print-meta .pm-row{font:400 8.5pt/1.35 var(--mono);color:#222 !important;overflow-wrap:anywhere}
+  .hero{background:#fff !important;border:0 !important;padding:0 0 10pt !important}
+  .hero h1{font-size:18pt !important;color:#000 !important;margin-bottom:6pt !important}
+  .badge{background:#fff !important;color:#000 !important;border:1pt solid #666 !important}
+  .rev-line{border-left:2pt solid #444 !important;color:#222 !important}
+  .section{padding:10pt 0 !important;border-top:0.5pt solid #ccc !important}
+  .section .wrap > p,.section .wrap > ul,.section .wrap > ol{max-width:none !important}
+  h1,h2,h3,h4{color:#000 !important;break-after:avoid;page-break-after:avoid}
+  a{color:#000 !important;text-decoration:underline}
+  .card,.notice,.example,.local-notes,.faq-item,details.usecase{
+    background:#fff !important;color:#000 !important;
+    border:1pt solid #888 !important;box-shadow:none !important;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .notice{border-left:3pt solid #000 !important}
+  .table-wrap{overflow:visible !important;border:1pt solid #888 !important}
+  table{font-size:9.5pt !important}
+  th{background:#f2f2f2 !important;color:#000 !important}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  .steps li::before{background:#fff !important;color:#000 !important;border:1pt solid #000 !important}
 }
-
-/* RentStatute overrides */
-:root { --accent: #1f4e79; --accent-dark: #14324f; }
-.who li { background: #e6eef6; color: var(--accent-dark); }
-.local-notes { background: #eef3f8; }
-.example { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.15rem; margin: 1rem 0; font-size: 0.95rem; }
-.example .q { font-weight: 700; margin: 0 0 0.5rem; }
-.example cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: 0.85rem; color: var(--muted); }
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 1rem 0; }
-.steps li { counter-increment: s; position: relative; padding-left: 2.4rem; margin-bottom: 0.9rem; }
-.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
-.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; background: #fff3cd; color: #7a5c00; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.75rem; }
-
-/* A+ fixes, Nov 28 2026 (draft PR; refactoring-ui + Krug). Layout and type only, no wording. */
-/* L1: fewer borders. Cards already sit on a second background, so drop the border and use a small vertical shadow. */
-.card, .example, details.usecase, .contact-box { border: 0; box-shadow: 0 1px 3px rgba(20, 50, 79, 0.12), 0 1px 2px rgba(20, 50, 79, 0.08); }
-.usecase-body { border-top: 0; }
-/* L4: the header waitlist link reads as the one button in the header (matches the #waitlist link inside .nav). */
-.nav a[href="#waitlist"], .nav a[href="/#waitlist"] { display: inline-block; background: #fff; color: var(--accent-dark); font-weight: 700; padding: 0.1rem 0.7rem; border-radius: 8px; text-decoration: none; }
-.nav a[href="#waitlist"]:hover, .nav a[href="/#waitlist"]:hover { background: #e6eef6; color: var(--accent-dark); text-decoration: none; }
-/* L5 + U1: on-page contents (built from each page's H2 text) in the right gutter on wide screens; topic jump list on the index. */
-.toc { display: none; }
-@media (min-width: 1240px) {
-  .toc { display: block; position: fixed; top: 86px; left: calc(50% + 384px); width: 196px; max-height: calc(100vh - 110px); overflow-y: auto; font-size: 0.85rem; line-height: 1.35; }
-  .toc ol { list-style: none; margin: 0; padding: 0 0 0 0.85rem; border-left: 3px solid #d6e2ee; }
-  .toc li { margin: 0 0 0.55rem; }
-  .toc a { color: var(--muted); text-decoration: none; }
-  .toc a:hover { color: var(--accent); text-decoration: underline; }
-}
-.topic-jump ul { list-style: none; margin: 0.25rem 0 1.25rem; padding: 0; font-size: 0.92rem; }
-.topic-jump li { margin: 0 0 0.4rem; break-inside: avoid; }
-@media (min-width: 560px) { .topic-jump ul { columns: 2; column-gap: 1.5rem; } }
-/* L2 + U4: slimmer phone header and tighter phone spacing so the short answer comes up sooner. */
-@media (max-width: 559px) {
-  .site-header { padding: 0.45rem 0; }
-  .site-header .wrap { gap: 0.3rem 1rem; }
-  .logo { font-size: 1rem; }
-  .nav { gap: 0.25rem 0.6rem; }
-  .nav a { font-size: 0.85rem; }
-  .nav a[href="#waitlist"], .nav a[href="/#waitlist"] { padding: 0.1rem 0.5rem; }
-  .hero { padding: 1.25rem 0 0.5rem; }
-  .hero h1 { font-size: 1.55rem; }
-  .section { padding: 1.25rem 0; }
-}
-
-/* Round 2 (Nov 28 2026, draft PR; refactoring-ui + Krug). Layout and type only, no wording. */
-/* Title gap: H1 to first section was 72px at 1280. Tighter hero bottom padding, and a smaller top padding on the first section (.lead). */
-@media (min-width: 560px) { .hero { padding: 1.5rem 0 0.5rem; } }
-.section.lead { padding-top: 0.5rem; }
-/* Index: the hero lede is its last element once the notices move below the cards, so it needs no big bottom margin. */
-.hero .lede:last-child { margin-bottom: 0.25rem; }
-.topic-jump ul { margin: 0 0 1rem; font-size: 0.9rem; line-height: 1.45; }
-.topic-jump li { margin: 0 0 0.25rem; }
-/* Breadcrumb: the current page is the one non-link item, so make it the strong one. */
-.crumb-current { color: var(--ink); font-weight: 700; }
-/* Phone contents: a closed dropdown under the title, built from the same list as the desktop TOC. */
-.toc-m { width: min(100% - 2rem, var(--max)); margin: 0.25rem auto 0; background: var(--card); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(20, 50, 79, 0.12), 0 1px 2px rgba(20, 50, 79, 0.08); }
-.toc-m summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 1rem; font-weight: 700; font-size: 0.95rem; color: var(--accent-dark); list-style: none; }
-.toc-m summary::-webkit-details-marker { display: none; }
-.toc-m summary::after { content: "+"; font-weight: 400; font-size: 1.25rem; color: var(--muted); }
-.toc-m[open] summary::after { content: "−"; }
-.toc-m ol { list-style: none; margin: 0; padding: 0 1rem 0.5rem; font-size: 0.95rem; }
-.toc-m li a { display: block; padding: 0.4rem 0; color: var(--accent); }
-@media (min-width: 1240px) { .toc-m { display: none; } }
-/* Phone: 32px tap targets in the header, breadcrumb, footer and index topic list; badge fits on fewer lines. */
-@media (max-width: 559px) {
-  .site-header { padding: 0.3rem 0; }
-  .nav { gap: 0 0.25rem; }
-  .nav a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.2rem; }
-  .nav a[href="#waitlist"], .nav a[href="/#waitlist"] { padding: 0 0.5rem; }
-  .toc-m { margin-bottom: 0.5rem; }
-  .crumbs a, .site-footer a { display: inline-block; padding: 0.4rem 0; margin: -0.4rem 0; }
-  .topic-jump li { margin: 0; }
-  .topic-jump a { display: block; padding: 0.4rem 0; }
-  .badge { font-size: 0.7rem; letter-spacing: 0.02em; text-transform: none; line-height: 1.35; border-radius: 12px; }
-}
-
-/* Waitlist form (Nov 28 2026 draft). Labels, 44px taps, visible focus. */
-#waitlist { scroll-margin-top: 4.75rem; }
-.waitlist-form { margin: 1rem 0 1.25rem; max-width: 28rem; }
-.waitlist-form .form-field { margin: 0 0 1rem; }
-.waitlist-form label { display: block; font-weight: 700; margin: 0 0 0.35rem; }
-.waitlist-form .optional { font-weight: 400; color: var(--muted); }
-.waitlist-form input[type="text"],
-.waitlist-form input[type="email"] {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid #5a635c;
-  border-radius: var(--radius);
-}
-.waitlist-form .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  font: inherit;
-  font-weight: 700;
-}
-.waitlist-form input[type="text"]:focus,
-.waitlist-form input[type="email"]:focus,
-.waitlist-form .btn:focus,
-.waitlist-fallback a:focus {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-.waitlist-form .botcheck {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-.waitlist-form .h-captcha { margin: 0 0 1rem; }
-.waitlist-thanks {
-  display: none;
-  background: #e6eef6;
-  color: var(--accent-dark);
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius);
-  margin: 0 0 1rem;
-}
-.waitlist-thanks:target,
-.waitlist-thanks.is-visible { display: block; }
-#waitlist-thanks:target ~ .waitlist-form { display: none; }
-.waitlist-fallback { font-size: 0.92rem; }
-.waitlist-fallback a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-/* Round 4 (Nov 28 2026): /oklahoma/ only. The OSCN gloss under the lede
-   stopped the lede from matching .hero .lede:last-child, so it picked up
-   the 1.5rem bottom margin plus default <p> margins (~80px at 1280).
-   Restore the tight lede gap and compact the gloss so the first key-rules
-   card stays at or above the 1280 fold. No wording change. */
-.ok-index-hero { padding-bottom: 0.25rem; }
-.ok-index-hero .lede { margin-bottom: 0.25rem; }
-.ok-index-hero .lede + .muted {
-  margin: 0;
-  line-height: 1.35;
-}
-
-/* Reviewer line (draft): small muted byline under the page h1, same muted color as .muted. Scoped to .rev-line only. */
-.rev-line { font-size: 0.85rem; line-height: 1.4; color: var(--muted); margin: 0 0 0.75rem; }
-@media (max-width: 559px) { .rev-line { font-size: 0.8rem; line-height: 1.3; margin-bottom: 0.5rem; } }
-/* Header: at 356-377px (Android 360, iPhone 375) the four nav items were 3px (375) to 22px (356) too wide for the row, so "Join waitlist" wrapped onto its own third row (header 106px). A smaller gap and 0.8rem text keep them on one row (header 76px). 378px and wider are unchanged. */
-@media (min-width: 356px) and (max-width: 377px) { .nav { gap: 0 0.15rem; } .nav a { font-size: 0.8rem; } }
-
-/* Eviction-timeline day-count table: under 345px the 3-column auto table's min-width is 329px, so with the 16px wrap inset its right edge is 345 and the page scrolls sideways (345 vs 320). Force the table to the wrap width and let long tokens wrap. 350px and wider already fit and stay unchanged. */
-@media (max-width: 349px) {
-  table.statute-days { width: 100%; max-width: 100%; table-layout: fixed; }
-  table.statute-days th, table.statute-days td { overflow-wrap: anywhere; }
-}
-
-/* Dec 8: contents-link jumps must clear the sticky header. Research's corrected CSS (rs-live-grade-2026-12-08.md, catch 3), verbatim.
-   Header height by width (Research 1 px sweep, 22 pages): 106 at 320-355, 76 at 356-377, 74 at 378-559, 94 at 560-678, 54 from 679 up.
-   Scroll margin = header height of the band. #waitlist has its own id rule (4.75rem = 76px) that beats section[id], so it is restated only where it falls short. */
-section[id]{scroll-margin-top:54px}
-@media (max-width:678px){section[id]{scroll-margin-top:94px}}
-@media (max-width:559px){section[id]{scroll-margin-top:74px}}
-@media (max-width:377px){section[id]{scroll-margin-top:76px}}
-@media (max-width:355px){section[id]{scroll-margin-top:106px}}
-@media (min-width:560px) and (max-width:678px){#waitlist{scroll-margin-top:94px}}
-@media (max-width:355px){#waitlist{scroll-margin-top:106px}}
-
-/* Dec 8: "Skip to main content" link, like the Hub's (WCAG 2.2 SC 2.4.1 Bypass Blocks). Fixed and moved off-screen until it has
-   keyboard focus, so it adds no height and moves nothing at scroll 0. White pill with dark-green text and border (#1b4332 on #fff = 11.1:1), readable over the
-   dark header and the light page. HTML change on each page: one link after <body>, tabindex="-1" on <main id="top">. */
-.skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100; transform: translateY(-250%); background: #fff; color: #1b4332; font-weight: 700; font-size: 1rem; line-height: 1.3; padding: 0.7rem 1.1rem; border: 2px solid #1b4332; border-radius: 999px; text-decoration: none; }
-.skip-link:hover { color: #1b4332; background: #e6eef6; }
-.skip-link:focus, .skip-link:focus-visible { transform: none; outline: 3px solid #fff; outline-offset: 2px; }
-main[id]:focus { outline: none; }
-main#top{scroll-margin-top:54px}
-@media (max-width:678px){main#top{scroll-margin-top:94px}}
-@media (max-width:559px){main#top{scroll-margin-top:74px}}
-@media (max-width:377px){main#top{scroll-margin-top:76px}}
-@media (max-width:355px){main#top{scroll-margin-top:106px}}
-
-/* Dec 8: eviction-timeline day-count table stacks below 560px, one block per row: step in bold, statute text full width, source under it with a visible "Source:" cue.
-   The header row is moved off-screen (not display:none), so it stays in the accessibility tree. display:block on table parts can drop table semantics in some browsers,
-   so the table carries explicit role="table/rowgroup/row/columnheader/cell" in the HTML. The "Source: " cue uses alt text "" so screen readers don't hear it twice
-   (the column header already says Source); browsers without alt-text support use the plain content line above it. 560px and wider are unchanged. */
-@media (max-width:559px){
-  table.statute-days thead{position:absolute;left:-9999px}
-  table.statute-days,table.statute-days tbody,table.statute-days tr,table.statute-days td{display:block;width:100%}
-  table.statute-days tr{padding:.75rem 0;border-bottom:1px solid var(--border)}
-  table.statute-days td{padding:.1rem 0;border:0}
-  table.statute-days td:first-child{font-weight:700}
-  table.statute-days td:last-child::before{content:"Source: ";content:"Source: " / "";color:var(--muted)}
-}
-
-/* Dec 8: phone hero spacing so the first H2 comes up sooner at 390 (target: first H2 bottom at or under 620 on every page; iPropertyManagement is 635).
-   Layout and type only, under 560px only. No wording change, nothing hidden, removed or reordered; header, breakpoints, scroll margins and the day-count table rules above are untouched.
-   Lede 1rem/1.4 (16px), H1 1.375rem (22px), section H2 1.2rem (19.2px) with tighter line-height; smaller hero gaps; badge as a block box so its line box adds no strut;
-   home pills 0.875rem (14px) so they fit on two rows; hero buttons stay 45px tall; contents box keeps its 40px summary. */
-@media (max-width:559px){
-  .hero{padding-top:.5rem}
-  .hero .badge{display:block;width:fit-content;margin-bottom:.5rem}
-  .hero h1{font-size:1.375rem;line-height:1.15;margin-bottom:.5rem}
-  .hero .rev-line{line-height:1.25;margin-bottom:.4rem}
-  .hero .lede{font-size:1rem;line-height:1.4;margin-bottom:.75rem}
-  .hero .wrap > p.muted:last-child{margin-top:0;margin-bottom:0;line-height:1.3}
-  .hero .who{margin-bottom:1rem}
-  .hero .who li{font-size:.875rem;padding:.3rem .6rem}
-  .hero .btn-row{gap:.5rem}
-  .hero .btn{padding:.6rem 1.1rem}
-  .hero + .section{padding-top:.5rem}
-  .toc-m{margin-top:0;margin-bottom:.25rem}
-  .section h2{font-size:1.2rem;line-height:1.25}
-}
-
-/* Dec 11 looks round toward A+. Layout and type only; no wording, citations, dates or skip-link change.
-   1. Header at 560-678px was 94px (logo row + nav row) while phones (378-559) are 74px and desktop is 54px. Use the phone header sizes up to 678px:
-      2 rows (74px) at 560-607 and 1 row (about 45px) at 608-678 in Chrome; the scroll margins for that band follow the taller 74px case so contents jumps clear it either way. */
-@media (min-width:560px) and (max-width:678px){
-  .site-header{padding:.3rem 0}
-  .site-header .wrap{gap:.3rem 1rem}
-  .logo{font-size:1rem}
-  .nav{gap:0 .25rem}
-  .nav a{font-size:.85rem;display:inline-flex;align-items:center;min-height:32px;padding:0 .2rem}
-  .nav a[href="#waitlist"],.nav a[href="/#waitlist"]{padding:0 .5rem}
-  section[id]{scroll-margin-top:74px}
-  main#top{scroll-margin-top:74px}
-  #waitlist{scroll-margin-top:4.75rem}
-}
-/* 2. Criminal-activity and domestic-violence pages: the hero ends with the "Informational, not legal advice" notice, whose 1.25rem bottom margin left a
-      28px empty band above the contents box / first section. Only these two pages end their hero with a notice. */
-.hero .notice:last-child{margin-bottom:.5rem}
-/* 3. WCAG 1.4.12 text spacing: a long unbroken token (an email address in the home FAQ) pushed home 36px wide at 320px. Break a token only when it would overflow. */
-body{overflow-wrap:break-word}
-
-/* Dec 11 looks round 2 toward A+. Layout and type only; no wording, citations, dates or skip-link change. */
-/* 1. Badge: keep each date on one line (it was breaking at its hyphens on phones). */
-.badge-date{white-space:nowrap}
-/* 2. Statute tables scroll inside their own box when WCAG 1.4.12 text spacing makes them wider than a 320px screen, so the page itself never scrolls sideways. Normal rendering is unchanged. */
-.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-/* 3. Prose measure: about 65 to 75 characters per line on desktop. Tables, notices, cards, the waitlist confirmation and the contents list keep the full column. */
-.section .wrap > p:not(.notice):not(.waitlist-thanks),.section .wrap > ul,.section .wrap > ol{max-width:60ch}
-/* 4. Topic-page short answer: the 3 hero-lede pages use the same ink, size and measure as the Quick-answer pages. */
-.hero:not(.ok-index-hero) .rev-line + .lede{font-size:1.05rem;line-height:1.55;color:var(--ink);max-width:60ch}
-/* Dec 11 Pass 3 looks round: keep body-prose dates on one line; size the off-screen form honeypot box to 24px so no target under 24px. Layout only; no wording, citations, dates or skip-link change. */
-.date-nowrap{white-space:nowrap}
-.waitlist-form .botcheck{width:24px;height:24px}
-/* Dec 14 Pass 4 looks round. Layout only; no wording, citations, dates or skip-link change.
-   Header "Join waitlist" pill at 320-678px: the phone rule makes nav links inline-flex (32px tall, text centred), but the pill's own, more specific rule kept it inline-block, so its text sat 5.5-7px above centre and the header was 3-5px taller. Centre it like the other links. */
-@media (max-width:678px){.nav a[href="#waitlist"],.nav a[href="/#waitlist"]{display:inline-flex;align-items:center}}

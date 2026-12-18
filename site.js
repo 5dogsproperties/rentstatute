@@ -1,4 +1,4 @@
-/* Shared keyboard behavior. Does not change page copy. */
+/* Shared behavior. Does not change page copy. */
 (function () {
   document.querySelectorAll(".badge-date").forEach(function (el) {
     var prev = el.previousSibling;
@@ -15,4 +15,79 @@
       if (inside && summary) summary.focus();
     }
   });
+
+  function loadAnalytics() {
+    if (window.__rsAnalytics) return;
+    window.__rsAnalytics = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-ZR6F1B2NFM");
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=G-ZR6F1B2NFM";
+    document.head.appendChild(g);
+    var c = document.createElement("script");
+    c.async = true;
+    c.src = "https://gc.zgo.at/count.js";
+    c.setAttribute("data-goatcounter", "https://5dogsproperties.goatcounter.com/count");
+    document.body.appendChild(c);
+  }
+
+  function afterLoad(fn) {
+    if (document.readyState === "complete") fn();
+    else window.addEventListener("load", fn);
+  }
+
+  afterLoad(function () {
+    if (window.requestIdleCallback) requestIdleCallback(loadAnalytics, { timeout: 2000 });
+    else setTimeout(loadAnalytics, 1);
+  });
+
+  var captchaStarted = false;
+  function loadCaptcha() {
+    if (captchaStarted) return;
+    var form = document.getElementById("waitlist-form");
+    if (!form) return;
+    captchaStarted = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://web3forms.com/client/script.js";
+    document.body.appendChild(s);
+  }
+  window.rsLoadCaptcha = loadCaptcha;
+
+  afterLoad(function () {
+    var form = document.getElementById("waitlist-form");
+    if (!form) return;
+    form.addEventListener("focusin", loadCaptcha);
+    form.addEventListener("pointerdown", loadCaptcha);
+    if (!window.IntersectionObserver) {
+      loadCaptcha();
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          loadCaptcha();
+          io.disconnect();
+          break;
+        }
+      }
+    }, { rootMargin: "120px" });
+    io.observe(form);
+  });
+
+  var fontCss = "/* Self-hosted Fraunces, Inter, and JetBrains Mono. Latin subset. font-display: swap. */\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: italic;\n  font-weight: 500 700;\n  font-display: swap;\n  src: url(\"/assets/fonts/fraunces-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: normal;\n  font-weight: 500 700;\n  font-display: swap;\n  src: url(\"/assets/fonts/fraunces-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: italic;\n  font-weight: 400 700;\n  font-display: swap;\n  src: url(\"/assets/fonts/inter-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: normal;\n  font-weight: 400 700;\n  font-display: swap;\n  src: url(\"/assets/fonts/inter-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"JetBrains Mono\";\n  font-style: normal;\n  font-weight: 400 500;\n  font-display: swap;\n  src: url(\"/assets/fonts/jetbrains-mono-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n";
+  function loadFonts() {
+    if (document.getElementById("rs-fonts")) return;
+    var s = document.createElement("style");
+    s.id = "rs-fonts";
+    s.appendChild(document.createTextNode(fontCss));
+    document.head.appendChild(s);
+  }
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { setTimeout(loadFonts, 50); });
+  });
+
 })();

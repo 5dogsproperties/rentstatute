@@ -3,10 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oklahoma Landlord-Tenant Act: Notices, Deposits, Eviction</title>
 <meta name="description" content="Oklahoma&#x27;s landlord-tenant act in plain English: 5-day rent notice, 30-day notice, deposits, entry, repairs and eviction, each with its statute cited.">
-<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts.css">
+
+
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
@@ -20,14 +18,6 @@
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Oklahoma Landlord-Tenant Act: a plain-English guide for landlords", "description": "The Oklahoma Residential Landlord and Tenant Act (41 O.S.) in plain English: late rent, deposits, notices, entry, repairs, eviction timing. Statute-cited, dated.", "url": "https://rentstatute.com/oklahoma/", "mainEntityOfPage": "https://rentstatute.com/oklahoma/", "datePublished": "2026-10-20", "dateModified": "2026-12-17", "inLanguage": "en-US", "author": {"@type": "Organization", "name": "RentStatute", "url": "https://rentstatute.com/"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RentStatute", "item": "https://rentstatute.com/"}, {"@type": "ListItem", "position": 2, "name": "Oklahoma", "item": "https://rentstatute.com/oklahoma/"}]}</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR6F1B2NFM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ZR6F1B2NFM');
-</script>
 <style>
 :root{--paper:#FAF8F4;--paper-2:#F3EFE6;--card:#FFFFFF;--line:#E2DCD0;--line-2:#D3CBBB;--ink:#141C18;--ink-2:#45524B;--green:#1B4332;--green-d:#133124;--green-tint:#E8F0EA;--gold:#C5922E;--gold-ink:#7C5810;--gold-tint:#FBF3DF;
 --serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -208,7 +198,304 @@ mark.sync.lit,mark.sync:hover,mark.sync:focus{background:#F3D999;color:var(--ink
 @page{margin:0.65in}
 @media print{.util,.mast,.skip,.jump,.rail-col,.cmd,.chips,.calc,.tg .tabs,.acts,.c-acts,.site,footer.site,.topo,.grain{display:none!important}body{background:#fff!important;color:#000!important;font:400 10.5pt/1.45 var(--sans)!important}.wrap{max-width:none!important;padding:0!important}.hero{background:#fff!important;border:0!important;padding:0 0 10pt!important}.hero-grid,.layout,.idx,.gloss{display:block!important}.ans,.card,.gitem,.rule{background:#fff!important;color:#000!important;border:1pt solid #888!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}h1,h2,h3{color:#000!important;break-after:avoid;page-break-after:avoid}a{color:#000!important;text-decoration:underline}}
 </style>
-<link rel="stylesheet" href="/award.css"></head><body id="top">
+<style>
+/* Award-round craft: targets, type, anchors, form errors.
+   Loaded after styles.css and the Oklahoma inline sheet. */
+
+body {
+  font-size-adjust: from-font;
+}
+h1, h2, h3, h4,
+.brand b,
+.plain p,
+blockquote,
+.res-date,
+.ans .big b {
+  font-size-adjust: from-font;
+  text-wrap: balance;
+}
+.eyebrow,
+.rev-line,
+.lede,
+.sec-head p,
+.calc label,
+.hint {
+  text-wrap: balance;
+}
+p, li, blockquote, dd, .one, .rule, .disclaim, .notice {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #e8f0ea;
+  color: #141c18;
+}
+input, textarea {
+  caret-color: #1b4332;
+}
+
+/* Logo stays square. Brand stays one line. The link's hit area is 44px; the mark stays 34px. */
+.brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.brand b {
+  white-space: nowrap;
+}
+.brand svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  max-width: none;
+  flex: 0 0 34px;
+  aspect-ratio: 1 / 1;
+}
+
+/* 44px primary controls and navigation, including title and sidebar links.
+   Wrapping links stay block so their words can break inside the column. */
+.util a,
+.mast-nav a,
+.nav a,
+.mob-menu summary,
+.iconbtn,
+.print-btn,
+.btn,
+.btn.sm,
+.chip,
+.seg button,
+.toc-m summary,
+.jump summary,
+.tg .pick button,
+.skip-link,
+.skip,
+.card h3 a,
+.crumbs,
+.crumbs a,
+.crumb-current {
+  box-sizing: border-box;
+}
+.util a,
+.mast-nav a,
+.nav a,
+.btn,
+.chip,
+.seg button,
+.tg .pick button,
+.card h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mast-nav a,
+.nav a,
+.chip,
+.seg button,
+.btn {
+  white-space: nowrap;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+.crumbs a,
+.crumb-current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.toc a,
+.toc-m li a,
+.rail li a,
+.jump nav a,
+.mob-menu-panel a {
+  display: block;
+  min-height: 44px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.toc-m summary,
+.jump summary,
+.mob-menu summary,
+.skip-link,
+.skip {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.jump summary,
+.toc-m summary {
+  display: flex;
+  align-items: center;
+}
+.mob-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.cmd .go,
+.cmd input,
+.print-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.card > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.util .sep {
+  opacity: 1;
+}
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+.cmd input {
+  min-width: 0;
+}
+.calc input[type="date"],
+.waitlist-form input[type="email"],
+.waitlist-form input[type="text"],
+.waitlist-form textarea {
+  min-height: 44px;
+}
+
+/* Anchors clear the sticky mast. Pages with the jump bar clear both bars. */
+section[id],
+div[id],
+article[id],
+main[id],
+.gitem[id],
+h1[id],
+h2[id],
+h3[id],
+h4[id] {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 1023px) {
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 156px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 0.5rem 0 0.25rem;
+  }
+  .hero .crumbs {
+    margin-bottom: 0.35rem !important;
+  }
+  .hero h1 {
+    margin-bottom: 0.4rem;
+  }
+  .badge {
+    margin-bottom: 0.35rem;
+  }
+  .rev-line {
+    margin-bottom: 0.35rem;
+  }
+  .hero .lede {
+    margin-bottom: 0.4rem;
+    line-height: 1.48;
+  }
+  .toc-m {
+    margin-top: 0.3rem;
+  }
+  .toc-m + .section {
+    padding-top: 0.3rem;
+  }
+  .mast .wrap {
+    height: 56px;
+  }
+  .jump {
+    top: 56px;
+  }
+  .print-btn {
+    width: 44px;
+    height: 44px;
+  }
+  section[id],
+  div[id],
+  article[id],
+  main[id],
+  .gitem[id],
+  h1[id],
+  h2[id],
+  h3[id],
+  h4[id] {
+    scroll-margin-top: 80px;
+  }
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 152px;
+  }
+}
+@media (max-width: 360px) {
+  .brand b {
+    font-size: 17px;
+  }
+  .mast .wrap {
+    gap: 8px;
+  }
+}
+
+/* Standalone footer, badge, source, and hero-cite links. Links inside sentences stay inline. */
+.site-footer a,
+footer.site a,
+.badge a,
+.src a,
+.hero cite a,
+.disclaim a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Waitlist: the thanks line stays hidden until a real submit. */
+#waitlist-thanks[hidden] {
+  display: none !important;
+}
+#waitlist-thanks.is-visible,
+#waitlist-thanks:target {
+  display: block !important;
+}
+#waitlist-error[hidden] {
+  display: none !important;
+}
+.waitlist-form input[aria-invalid="true"] {
+  border-color: #8a5a12;
+  background: #fffbf2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+</style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <div class="util"><div class="wrap">
 <a href="https://rentstatute.com/oklahoma/" aria-current="page"><span class="dot"></span>RentStatute<span class="label-long sep">·</span><span class="label-long">Oklahoma Law</span></a>
@@ -540,5 +827,4 @@ window.addEventListener("scroll",spy,{passive:true});
 document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener("click",function(){$("jumpd").open=false})});
 run(qi.value);calc();renderSt();
 </script><script src="/site.js" defer></script>
-<script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

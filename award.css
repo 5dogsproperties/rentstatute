@@ -33,10 +33,12 @@ input, textarea {
   caret-color: #1b4332;
 }
 
-/* Logo stays square. Brand stays one line. */
+/* Logo stays square. Brand stays one line. The link's hit area is 44px; the mark stays 34px. */
 .brand {
   white-space: nowrap;
   flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 .brand b {
   white-space: nowrap;
@@ -254,6 +256,21 @@ h4[id] {
   .mast .wrap {
     gap: 8px;
   }
+}
+
+/* Standalone footer, badge, source, and hero-cite links. Links inside sentences stay inline. */
+.site-footer a,
+footer.site a,
+.badge a,
+.src a,
+.hero cite a,
+.disclaim a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
 /* Waitlist: the thanks line stays hidden until a real submit. */

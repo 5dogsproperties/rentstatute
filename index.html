@@ -6,10 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oklahoma Landlord Law in Plain English | RentStatute</title>
   <meta name="description" content="Oklahoma landlord question? Get plain-English next steps with the statute cited and a last-checked date. Informational only, not legal advice.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/award.css">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
@@ -163,8 +165,8 @@
       <div class="wrap">
         <h2>Join the waitlist</h2>
         <p>We'll email you about RentStatute. No account, no payment, and joining doesn't commit you to anything.</p>
-        <p id="waitlist-thanks" class="waitlist-thanks" tabindex="-1">Thanks. You're on the waitlist.</p>
-        <form id="waitlist-form" class="waitlist-form" action="https://api.web3forms.com/submit" method="POST">
+        <p id="waitlist-thanks" class="waitlist-thanks" tabindex="-1" hidden>Thanks. You're on the waitlist.</p>
+        <form id="waitlist-form" class="waitlist-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="cb292e47-ff8b-4dac-8455-ac915838f80c">
           <input type="hidden" name="subject" value="RentStatute waitlist">
           <input type="hidden" name="from_name" value="RentStatute">
@@ -176,8 +178,9 @@
           </p>
           <p class="form-field">
             <label for="waitlist-email">Email</label>
-            <input id="waitlist-email" type="email" name="email" autocomplete="email" required>
+            <input id="waitlist-email" type="email" name="email" autocomplete="email" inputmode="email" required>
           </p>
+          <div id="waitlist-error" class="notice" role="alert" tabindex="-1" hidden></div>
           <div class="h-captcha" data-captcha="true"></div>
           <button class="btn" type="submit">Join the waitlist</button>
         </form>
@@ -198,18 +201,61 @@
   var form = document.getElementById('waitlist-form');
   var thanks = document.getElementById('waitlist-thanks');
   if (!form) return;
+  var email = document.getElementById('waitlist-email');
+  var error = document.getElementById('waitlist-error');
+  function showError(msg, aboutEmail) {
+    if (error) {
+      error.textContent = msg;
+      error.hidden = false;
+    }
+    if (aboutEmail && email) {
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', 'waitlist-error');
+      try { email.focus({ preventScroll: true }); } catch (err) { email.focus(); }
+    } else if (error) {
+      if (email) {
+        email.removeAttribute('aria-invalid');
+        email.removeAttribute('aria-describedby');
+      }
+      try { error.focus({ preventScroll: true }); } catch (err) { error.focus(); }
+    }
+  }
+  function clearError() {
+    if (error) {
+      error.hidden = true;
+      error.textContent = '';
+    }
+    if (email) {
+      email.removeAttribute('aria-invalid');
+      email.removeAttribute('aria-describedby');
+    }
+  }
+  if (email) email.addEventListener('input', clearError);
   if (location.hash === '#waitlist-thanks' && thanks) {
+    thanks.hidden = false;
     thanks.classList.add('is-visible');
     form.hidden = true;
   }
   form.addEventListener('submit', function (e) {
+    var value = email ? email.value.trim() : '';
+    if (!value) {
+      e.preventDefault();
+      showError('Error: Enter an email address to join the waitlist.', true);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      e.preventDefault();
+      showError('Error: That email is missing a name or a domain. Check it and try again.', true);
+      return;
+    }
     var box = form.querySelector('textarea[name=h-captcha-response]');
     var token = box ? box.value : '';
     if (!token) {
       e.preventDefault();
-      alert('Please fill out captcha field');
+      showError('Error: Complete the captcha check, then join the waitlist.', false);
       return;
     }
+    clearError();
     if (!window.fetch) return;
     e.preventDefault();
     var data = new FormData(form);
@@ -222,21 +268,23 @@
         if (json && json.success) {
           form.hidden = true;
           if (thanks) {
+            thanks.hidden = false;
             thanks.classList.add('is-visible');
             thanks.focus();
           }
         } else {
           if (btn) btn.disabled = false;
-          alert((json && json.message) ? json.message : 'Something went wrong. Please use the email link below.');
+          showError((json && json.message) ? ('Error: ' + json.message) : 'Error: Something went wrong. Use the email link below.');
         }
       })
       .catch(function () {
         if (btn) btn.disabled = false;
-        alert('Something went wrong. Please use the email link below.');
+        showError('Error: Something went wrong. Use the email link below.');
       });
   });
 })();
 </script>
+<script src="/site.js" defer></script>
 <script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

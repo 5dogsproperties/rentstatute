@@ -495,6 +495,49 @@ footer.site a,
     scroll-behavior: auto !important;
   }
 }
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .badge { order: 1; }
+  .hero h1 { order: 2; }
+  .hero .lede { order: 3; }
+  .hero .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero .who { order: 5; margin: 0.85rem 0 0; }
+  .hero .muted { order: 6; }
+  .hero h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}
 </style></head><body id="top">
 <a class="skip" href="#main">Skip to main content</a>
 <div class="util"><div class="wrap">
@@ -541,6 +584,7 @@ footer.site a,
     <div class="cite"><span id="a-cite"></span><span class="v" id="a-date"></span></div>
     <div class="acts" id="a-acts">
      <button class="btn" type="button" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy cite</span></button>
+     <span id="copy-live" class="sr" aria-live="polite"></span>
      <a class="btn ghost" id="a-url" href="#">Full page <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
      <button class="btn ghost" type="button" id="a-calc" hidden>Calculate date</button>
     </div>
@@ -637,7 +681,7 @@ footer.site a,
  <section class="sec" id="sources" aria-labelledby="src-h">
   <h2 id="src-h" style="font-size:24px">Sources &amp; disclaimer</h2>
   <div class="disclaim" style="margin-top:16px"><strong>Informational, not legal advice.</strong> RentStatute summarizes Oklahoma statutes in plain English. It doesn’t apply the law to your situation, and RentStatute is not a law firm. Laws change, and your lease, county court practice and federal rules (for example the Fair Housing Act, CARES Act notice rules for covered properties, HUD/voucher rules) can matter too. Read the current section on <a href="https://www.oscn.net/applications/oscn/index.asp?ftdb=STOKST41&amp;level=1">OSCN</a> and talk to a licensed Oklahoma attorney before you act.</div>
-  <div class="trustrow"><span class="pill green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Sections checked against OSCN</span><span class="pill">Latest statute check · 2026-12-15</span><span class="pill">2026 session: no change to the Act</span></div>
+  <div class="trustrow"><span class="pill green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Sections checked against OSCN</span><span class="pill">FAQ re-read · 2026-12-15</span><span class="pill">2026 session: no change to the Act</span></div>
  </section>
  </div>
  <aside class="rail-col" aria-label="On this page"><div class="rail" style="padding-top:52px"><h4>On this page</h4><ol id="railnav">
@@ -660,7 +704,7 @@ function icsDay(d){return iso(d).replace(/-/g,"")}
 function norm(s){return (s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim()}
 function citeKey(s){var m=norm(s).replace(/o\.?\s*s\.?/g," ").replace(/title\s*\d+/g," ").replace(/sec(tion)?\.?/g," ").replace(/§+/g," ");var t=m.match(/(\d{2,4}(?:\.\d+)?[a-z]?)\s*(\(\s*[a-z]\s*\))?/g);if(!t)return [];return t.map(function(x){return x.replace(/\s+/g,"")}).filter(function(x){return !/^(41|12|15|21)$/.test(x)})}
 function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);return ok}
-function doCopy(btn,txt,resetLabel){function done(){btn.classList.add("copied");btn.querySelector("span").textContent="Copied!";clearTimeout(btn._t);btn._t=setTimeout(function(){btn.classList.remove("copied");btn.querySelector("span").textContent=resetLabel},2200)}
+function doCopy(btn,txt,resetLabel){function done(){btn.classList.add("copied");btn.querySelector("span").textContent="Copied";var live=document.getElementById("copy-live");if(live)live.textContent="Copied";clearTimeout(btn._t);btn._t=setTimeout(function(){btn.classList.remove("copied");btn.querySelector("span").textContent=resetLabel;if(live)live.textContent=""},2200)}
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done()})}else{fallbackCopy(txt);done()}}
 function linkTerms(el,text){
  el.textContent="";
@@ -694,6 +738,7 @@ function show(t){
  if(!t){$("a-k").textContent="No match";return}
  $("a-k").textContent="Answer · "+t.cite.split(" · ")[0];$("a-t").textContent=t.t;$("a-big").textContent=t.big;$("a-small").textContent=t.small;linkTerms($("a-rule"),t.rule);
  $("a-cite").textContent=t.cite;$("a-date").textContent=t.vl+" "+t.v;$("a-v").querySelector("span").textContent=t.vl+" "+t.v;$("a-url").href=t.url;
+ highlightHits(qi.value);
  var cb=$("a-calc");var calcTab=t.calc||(t.id==="m2m"?"m2m":(t.id==="violation"?"violation":null));
  if(calcTab){cb.hidden=false;cb.onclick=function(){setTab(calcTab);location.hash="calculator"}}else cb.hidden=true;
  var b=$("copy");b.classList.remove("copied");b.querySelector("span").textContent="Copy cite";
@@ -704,7 +749,26 @@ var qi=$("q"),deb;qi.addEventListener("input",function(){clearTimeout(deb);deb=s
 document.querySelectorAll(".chips .chip").forEach(function(c){c.addEventListener("click",function(){qi.value=c.getAttribute("data-q");run(qi.value)})});
 function placeAsk(){var head=document.getElementById("h1");if(!head)return;var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior="auto";var mast=document.querySelector(".mast"),jump=document.querySelector(".jump"),bars=mast?mast.getBoundingClientRect().height:0;if(jump&&getComputedStyle(jump).display!=="none"&&jump.getBoundingClientRect().height)bars+=jump.getBoundingClientRect().height;var y=head.getBoundingClientRect().top+window.scrollY-bars-16;window.scrollTo(0,Math.max(0,y));root.style.scrollBehavior=prev;}
 function focusAsk(){var q=document.getElementById("q");if(q){try{q.focus({preventScroll:true})}catch(err){q.focus()}}placeAsk();}
-document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement!==qi&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();focusAsk()}});
+function typingTarget(el){if(!el)return false;var tag=(el.tagName||"").toLowerCase();if(tag==="input"||tag==="textarea"||tag==="select")return true;if(el.isContentEditable)return true;return false}
+function highlightHits(q){
+ var words=norm(q).split(" ").filter(function(w){return w.length>2});
+ ["a-t","a-small","a-rule"].forEach(function(id){
+  var el=$(id); if(!el) return;
+  el.querySelectorAll("mark.hit").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
+  if(!words.length) return;
+  var re=new RegExp("("+words.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")","ig");
+  var walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
+  var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+  nodes.forEach(function(node){
+   var text=node.nodeValue; if(!re.test(text)) return; re.lastIndex=0;
+   var frag=document.createDocumentFragment(); var last=0; var m;
+   while((m=re.exec(text))){ if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index))); var mk=document.createElement("mark"); mk.className="hit"; mk.textContent=m[0]; frag.appendChild(mk); last=m.index+m[0].length; }
+   if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+   node.parentNode.replaceChild(frag,node);
+  });
+ });
+}
+document.addEventListener("keydown",function(e){if(e.key!=="/"||e.metaKey||e.ctrlKey||e.altKey)return;if(typingTarget(document.activeElement))return;e.preventDefault();focusAsk()});
 
 /* calculator (5 clocks + clamped addMonths + .ics + copy summary) */
 var tab="deposit",lastCalc=null;

@@ -1,5 +1,10 @@
 /* Shared behavior. Does not change page copy. */
 (function () {
+  document.querySelectorAll("a").forEach(function (a) {
+    if (a.classList.contains("brand")) return;
+    var t = (a.textContent || "").replace(/\s+/g, " ").trim();
+    if (t.length <= 42 && /^(?:\d+\s+O\.S\.|§\s*\d|\d+\s+U\.S\.C\.|\d+\s+CFR\b)/.test(t)) a.classList.add("cite-link");
+  });
   document.querySelectorAll(".badge-date").forEach(function (el) {
     var prev = el.previousSibling;
     if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s+$/, "\u00a0");

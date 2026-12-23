@@ -768,6 +768,49 @@ footer.site a,
     scroll-behavior: auto !important;
   }
 }
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .badge { order: 1; }
+  .hero h1 { order: 2; }
+  .hero .lede { order: 3; }
+  .hero .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero .who { order: 5; margin: 0.85rem 0 0; }
+  .hero .muted { order: 6; }
+  .hero h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}
   </style>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -781,7 +824,7 @@ footer.site a,
   <meta property="og:url" content="https://rentstatute.com/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RentStatute", "url": "https://rentstatute.com/", "description": "RentStatute turns your state's landlord-tenant law into plain-English next steps, with statute citations and draft checklists. For small landlords. Starting with Oklahoma.", "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute is informational only. It explains what statutes say and suggests practical steps. It doesn't apply the law to your specific situation, predict outcomes, or replace an attorney. For contested evictions, fair housing questions, or anything high-stakes, talk to a licensed attorney in your state."}}, {"@type": "Question", "name": "Is RentStatute a law firm?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute isn't a law firm, doesn't represent anyone, and using it doesn't create an attorney-client relationship."}}, {"@type": "Question", "name": "Can I send the draft notices as-is?", "acceptedAnswer": {"@type": "Answer", "text": "Treat every template as a draft to review. Check the facts, dates, amounts and service method, and have an attorney review it if you're unsure. Laws change, and your lease and local rules matter too."}}, {"@type": "Question", "name": "How current is the information?", "acceptedAnswer": {"@type": "Answer", "text": "Each answer shows the statute section and the date we last checked it against official sources. Always confirm the current version before acting. Legislatures amend these laws."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Small, mostly self-managing landlords (roughly 1\u201350 units) who want to get the process right without calling a lawyer for every routine question."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing during the private test. Pricing isn't set. Waitlist members will hear about it first, and joining doesn't commit you to anything."}}, {"@type": "Question", "name": "Does it help with lockouts or shutting off utilities?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-help evictions are illegal in many states, including Oklahoma (41 O.S. \u00a7123). RentStatute points you to the lawful court process instead."}}, {"@type": "Question", "name": "What happens to my waitlist email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it only to contact you about RentStatute. We don't sell it. If you use the form, Web3Forms receives the submission so it can email it to us, stores it on Amazon Web Services, and keeps it for up to three years. Its spam filters may send your email address and IP address to CleanTalk and Akismet, and the form uses hCaptcha to check for bots. See Web3Forms' privacy policy at https://web3forms.com/privacy and hCaptcha's at https://www.hcaptcha.com/privacy."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute is informational only. It explains what statutes say and suggests practical steps. It doesn't apply the law to your specific situation, predict outcomes, or replace an attorney. For contested evictions, fair housing questions, or anything high-stakes, talk to a licensed attorney in your state."}}, {"@type": "Question", "name": "Is RentStatute a law firm?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute isn't a law firm, doesn't represent anyone, and using it doesn't create an attorney-client relationship."}}, {"@type": "Question", "name": "Can I send the draft notices as-is?", "acceptedAnswer": {"@type": "Answer", "text": "Treat every template as a draft to review. Check the facts, dates, amounts and service method, and have an attorney review it if you're unsure. Laws change, and your lease and local rules matter too."}}, {"@type": "Question", "name": "How current is the information?", "acceptedAnswer": {"@type": "Answer", "text": "Each answer shows the statute section and the date we last checked it against official sources. Always confirm the current version before acting. Legislatures amend these laws."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Small, mostly self-managing landlords (roughly 1\u201350 units) who want to get the process right without calling a lawyer for every routine question."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Waitlist members will hear about it first, and joining doesn't commit you to anything."}}, {"@type": "Question", "name": "Does it help with lockouts or shutting off utilities?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-help evictions are illegal in many states, including Oklahoma (41 O.S. \u00a7123). RentStatute points you to the lawful court process instead."}}, {"@type": "Question", "name": "What happens to my waitlist email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it only to contact you about RentStatute. We don't sell it. If you use the form, Web3Forms receives the submission so it can email it to us, stores it on Amazon Web Services, and keeps it for up to three years. Its spam filters may send your email address and IP address to CleanTalk and Akismet, and the form uses hCaptcha to check for bots. See Web3Forms' privacy policy at https://web3forms.com/privacy and hCaptcha's at https://www.hcaptcha.com/privacy."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -800,13 +843,13 @@ footer.site a,
   <div class="print-meta" aria-hidden="true">
     <div class="pm-brand">RentStatute · Oklahoma Landlord-Tenant Law</div>
     <div class="pm-title">Know what your state's law says before you send that notice</div>
-    <div class="pm-row">https://rentstatute.com/ · Last checked: 2026-10-19 · Informational only, not legal advice</div>
+    <div class="pm-row">https://rentstatute.com/ · Example last verified: 2026-10-19 · Informational only, not legal advice</div>
   </div>
 
   <main id="top" tabindex="-1">
     <section class="hero">
       <div class="wrap">
-        <span class="badge">In private testing · Oklahoma first</span>
+        <span class="badge">Oklahoma first</span>
         <h1>Know what your state's law says before you send that notice</h1>
         <p class="lede">
           RentStatute is a landlord copilot for small landlords. Ask about late rent, deposits,
@@ -864,7 +907,7 @@ footer.site a,
     <section class="section" id="states">
       <div class="wrap">
         <h2>States</h2>
-        <p><strong>Oklahoma</strong> is first and in private testing now (Oklahoma Residential Landlord and Tenant Act, 41 O.S., plus eviction court basics in 12 O.S.).</p>
+        <p><strong>Oklahoma</strong> is first (Oklahoma Residential Landlord and Tenant Act, 41 O.S., plus eviction court basics in 12 O.S.).</p>
         <p>Free Oklahoma pages, statute-cited and dated: <a href="/oklahoma/">Oklahoma Landlord-Tenant Act guide</a> · <a href="/oklahoma/late-rent-5-day-notice/">5-day notice to pay or quit (late rent)</a> · <a href="/oklahoma/security-deposit/">security deposit rules</a>.</p>
         <p>Free Oklahoma playbooks (screening, late rent, move-out, lake STRs) are on our sister site, <a href="https://oklandlordhub.com/directory.html">OK Landlord Hub's use-case directory</a>.</p>
         <p class="muted">More states will be added one at a time, each with its own statute pack. No dates promised yet. Tell us your state when you join the waitlist, and we'll use that to decide the order.</p>
@@ -896,7 +939,7 @@ footer.site a,
         </details>
 
         <details class="usecase"><summary>What does it cost?</summary>
-          <div class="usecase-body"><p>Nothing during the private test. Pricing isn't set. Waitlist members will hear about it first, and joining doesn't commit you to anything.</p></div>
+          <div class="usecase-body"><p>Waitlist members will hear about it first, and joining doesn't commit you to anything.</p></div>
         </details>
 
         <details class="usecase"><summary>Does it help with lockouts or shutting off utilities?</summary>

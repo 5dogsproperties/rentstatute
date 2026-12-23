@@ -767,6 +767,49 @@ footer.site a,
     scroll-behavior: auto !important;
   }
 }
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .badge { order: 1; }
+  .hero h1 { order: 2; }
+  .hero .lede { order: 3; }
+  .hero .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero .who { order: 5; margin: 0.85rem 0 0; }
+  .hero .muted { order: 6; }
+  .hero h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}
   </style>
   <link rel="canonical" href="https://rentstatute.com/oklahoma/landlord-faq/">
   <meta property="og:type" content="article">
@@ -795,7 +838,7 @@ footer.site a,
   </div></header>
   <div class="print-meta" aria-hidden="true">
     <div class="pm-brand">RentStatute · Oklahoma Landlord-Tenant Law</div>
-    <div class="pm-title">Oklahoma Landlord FAQ: Can a Landlord…? Questions Answered From the Statutes</div>
+    <div class="pm-title">Oklahoma landlord questions, answered from the statutes</div>
     <div class="pm-row">https://rentstatute.com/oklahoma/landlord-faq/ · Last checked: 2026-12-15 · Informational only, not legal advice</div>
   </div>
 
@@ -804,7 +847,7 @@ footer.site a,
       <div class="wrap">
         <p class="muted crumbs" style="font-size:0.9rem;margin:0 0 0.75rem"><a href="/">RentStatute</a> › <a href="/oklahoma/">Oklahoma</a> › <span class="crumb-current" aria-current="page">Landlord FAQ</span></p>
         <span class="badge">Oklahoma · Titles 15, 21 and 41 · last checked <span class="badge-date">2026-12-15</span></span>
-        <h1>Oklahoma Landlord FAQ: Can a Landlord…? Questions Answered From the Statutes</h1>
+        <h1>Oklahoma landlord questions, answered from the statutes</h1>
         <p class="muted" style="font-size:0.92rem"><cite>Last checked: <span class="date-nowrap">2026-12-15</span>. 41 O.S. §§105, 111, 113, 113.2, 115, 121, 123, 128, 129, 130, 131 and 132, 15 O.S. §§213 and 215, and 21 O.S. §1354 re-read that day on <a href="https://www.oscn.net/">OSCN</a>; the Legislature's 2025–2026 Landlord and Tenant subject index and the HB 3930 (2026) bill history checked that day on oklegislature.gov · informational, not legal advice</cite></p>
         <p class="notice" role="note"><strong>Informational, not legal advice.</strong> This page summarizes what the statutes say in plain English. It doesn't tell you how a court would rule on your facts. Talk to a licensed Oklahoma attorney before you act.</p>
       </div>

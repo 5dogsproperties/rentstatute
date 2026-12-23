@@ -767,6 +767,49 @@ footer.site a,
     scroll-behavior: auto !important;
   }
 }
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .badge { order: 1; }
+  .hero h1 { order: 2; }
+  .hero .lede { order: 3; }
+  .hero .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero .who { order: 5; margin: 0.85rem 0 0; }
+  .hero .muted { order: 6; }
+  .hero h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}
   </style>
   <link rel="canonical" href="https://rentstatute.com/oklahoma/domestic-violence-lease-termination/">
   <meta property="og:type" content="article">

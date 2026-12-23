@@ -147,7 +147,7 @@ main[id]:focus{outline:none}
 }
 .mob-menu-panel a:hover,.mob-menu-panel a[aria-current="page"]{background:var(--green-tint);color:var(--green-d)}
 .mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
-@media (min-width:761px){.mast-actions{margin-left:8px}}
+@media (min-width:901px){.mast-actions{margin-left:8px}}
 
 /* Print-only header (hidden on screen) */
 .print-meta{display:none}
@@ -406,8 +406,8 @@ details.usecase[open] summary::after{content:"−"}
 .site-footer a:hover{text-decoration:underline;color:var(--green-d)}
 .site-footer .wrap{display:flex;flex-wrap:wrap;gap:0.6rem 1.5rem;justify-content:space-between;align-items:center}
 
-/* Responsive (1-row mobile header at <=760px) */
-@media (max-width:760px){
+/* Responsive (1-row mobile header at <=900px) */
+@media (max-width:900px){
   .wrap{width:min(100% - 2rem, var(--max))}
   .util .wrap,.mast .wrap,.site-footer .wrap{padding:0 18px}
   .util .label-long{display:none}
@@ -768,6 +768,27 @@ footer.site a,
   }
 }
 
+/* Ask anchor clears the sticky mast and jump bar. */
+section#ask {
+  scroll-margin-top: 240px;
+}
+
+/* Current breadcrumb is not a tap target. */
+.crumb-current {
+  min-height: 0;
+}
+@media (max-width: 400px) {
+  .crumbs {
+    row-gap: 0;
+  }
+  .badge .sep:nth-last-of-type(2) {
+    display: none;
+  }
+  .badge-date {
+    display: block;
+  }
+}
+
 /* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
 :focus-visible {
   outline: 3px solid #1b4332;
@@ -850,7 +871,7 @@ mark.hit {
     <section class="hero">
       <div class="wrap">
         <p class="muted crumbs" style="font-size:0.9rem;margin:0 0 0.75rem"><a href="/">RentStatute</a> › <a href="/oklahoma/">Oklahoma</a> › <span class="crumb-current" aria-current="page">Lease clauses not allowed</span></p>
-        <span class="badge">Oklahoma · 41 O.S. §113 · last checked <span class="badge-date">2026-12-01</span></span>
+        <span class="badge">Oklahoma<span class="sep" aria-hidden="true"> · </span>41 O.S. §113<span class="sep" aria-hidden="true"> · </span>last checked <span class="badge-date">2026-12-01</span></span>
         <h1>Oklahoma Lease Agreement Laws: Clauses a Rental Agreement May Not Include (41 O.S. §113)</h1>
         <p class="rev-line">Written for landlords by John Ogorzalek, who has owned 300+ rental units since 2014. He is not a lawyer, and this is not legal advice.</p>
       </div>

@@ -93,7 +93,7 @@ footer.site{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .grain{background-image:radial-gradient(rgba(20,28,24,.035) 1px,transparent 1px);background-size:4px 4px}
 @media (max-width:1023px){.rail-col{display:none}.jump{display:block}section[id],div[id="now"],article[id="glossary"],.gitem[id]{scroll-margin-top:124px}}
-@media (max-width:760px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.nav{display:none}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],.gitem[id]{scroll-margin-top:116px}}
+@media (max-width:900px){.wrap{padding:0 18px}.util .label-long{display:none}.mast .wrap{height:55px;gap:10px}.jump{top:56px}.nav{display:none}.iconbtn{display:inline-flex}.brand b{font-size:19px}.brand small{display:none}.sec{padding:40px 0}.lede{font-size:17px}section[id],div[id="now"],article[id="glossary"],.gitem[id]{scroll-margin-top:116px}}
 @media (max-width:480px){.util{font-size:12.5px}.util .wrap{gap:2px}.util a{padding:6px 8px}}
 @media (max-width:360px){.util .lm{display:none}.util a{padding:6px 6px}.brand b{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -496,6 +496,27 @@ footer.site a,
   }
 }
 
+/* Ask anchor clears the sticky mast and jump bar. */
+section#ask {
+  scroll-margin-top: 240px;
+}
+
+/* Current breadcrumb is not a tap target. */
+.crumb-current {
+  min-height: 0;
+}
+@media (max-width: 400px) {
+  .crumbs {
+    row-gap: 0;
+  }
+  .badge .sep:nth-last-of-type(2) {
+    display: none;
+  }
+  .badge-date {
+    display: block;
+  }
+}
+
 /* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
 :focus-visible {
   outline: 3px solid #1b4332;
@@ -583,7 +604,7 @@ mark.hit {
     <p class="rule" id="a-rule"></p>
     <div class="cite"><span id="a-cite"></span><span class="v" id="a-date"></span></div>
     <div class="acts" id="a-acts">
-     <button class="btn" type="button" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy cite</span></button>
+     <button class="btn ghost" type="button" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy cite</span></button>
      <span id="copy-live" class="sr" aria-live="polite"></span>
      <a class="btn ghost" id="a-url" href="#">Full page <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
      <button class="btn ghost" type="button" id="a-calc" hidden>Calculate date</button>

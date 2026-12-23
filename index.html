@@ -798,18 +798,18 @@ mark.hit {
   text-align: center;
 }
 @media (max-width: 360px) {
-  .hero .wrap {
+  .hero--home .wrap {
     display: flex;
     flex-direction: column;
   }
-  .hero .badge { order: 1; }
-  .hero h1 { order: 2; }
-  .hero .lede { order: 3; }
-  .hero .btn-row { order: 4; margin-top: 0.85rem; }
-  .hero .who { order: 5; margin: 0.85rem 0 0; }
-  .hero .muted { order: 6; }
-  .hero h1 { font-size: 1.42rem; line-height: 1.16; }
-  .hero .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+  .hero--home .badge { order: 1; }
+  .hero--home h1 { order: 2; }
+  .hero--home .lede { order: 3; }
+  .hero--home .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero--home .who { order: 5; margin: 0.85rem 0 0; }
+  .hero--home .muted { order: 6; }
+  .hero--home h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero--home .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
 }
   </style>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -847,7 +847,7 @@ mark.hit {
   </div>
 
   <main id="top" tabindex="-1">
-    <section class="hero">
+    <section class="hero hero--home">
       <div class="wrap">
         <span class="badge">Oklahoma first</span>
         <h1>Know what your state's law says before you send that notice</h1>

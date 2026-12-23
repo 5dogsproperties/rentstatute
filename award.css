@@ -334,6 +334,11 @@ section#ask {
   .notice p {
     font-size: 1rem;
   }
+  .gloss dd,
+  main table td,
+  main table th {
+    font-size: 1rem;
+  }
 }
 
 /* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */

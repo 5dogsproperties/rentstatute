@@ -1,0 +1,385 @@
+/* Award-round craft: targets, type, anchors, form errors.
+   Loaded after styles.css and the Oklahoma inline sheet. */
+
+body {
+  font-size-adjust: from-font;
+}
+h1, h2, h3, h4,
+.brand b,
+.plain p,
+blockquote,
+.res-date,
+.ans .big b {
+  font-size-adjust: from-font;
+  text-wrap: balance;
+}
+.eyebrow,
+.rev-line,
+.lede,
+.sec-head p,
+.calc label,
+.hint {
+  text-wrap: balance;
+}
+p, li, blockquote, dd, .one, .rule, .disclaim, .notice {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #e8f0ea;
+  color: #141c18;
+}
+input, textarea {
+  caret-color: #1b4332;
+}
+
+/* Logo stays square. Brand stays one line. The link's hit area is 44px; the mark stays 34px. */
+.brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.brand b {
+  white-space: nowrap;
+}
+.brand svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  max-width: none;
+  flex: 0 0 34px;
+  aspect-ratio: 1 / 1;
+}
+
+/* 44px primary controls and navigation, including title and sidebar links.
+   Wrapping links stay block so their words can break inside the column. */
+.util a,
+.mast-nav a,
+.nav a,
+.mob-menu summary,
+.iconbtn,
+.print-btn,
+.btn,
+.btn.sm,
+.chip,
+.seg button,
+.toc-m summary,
+.jump summary,
+.tg .pick button,
+.skip-link,
+.skip,
+.card h3 a,
+.crumbs,
+.crumbs a,
+.crumb-current {
+  box-sizing: border-box;
+}
+.util a,
+.mast-nav a,
+.nav a,
+.btn,
+.chip,
+.seg button,
+.tg .pick button,
+.card h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mast-nav a,
+.nav a,
+.chip,
+.seg button,
+.btn {
+  white-space: nowrap;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+.crumbs a,
+.crumb-current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.toc a,
+.toc-m li a,
+.rail li a,
+.jump nav a,
+.mob-menu-panel a {
+  display: block;
+  min-height: 44px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.toc-m summary,
+.jump summary,
+.mob-menu summary,
+.skip-link,
+.skip {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.jump summary,
+.toc-m summary {
+  display: flex;
+  align-items: center;
+}
+.mob-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.cmd .go,
+.cmd input,
+.print-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.card > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.util .sep {
+  opacity: 1;
+}
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+.cmd input {
+  min-width: 0;
+}
+.calc input[type="date"],
+.waitlist-form input[type="email"],
+.waitlist-form input[type="text"],
+.waitlist-form textarea {
+  min-height: 44px;
+}
+
+/* Anchors clear the sticky mast. Pages with the jump bar clear both bars. */
+section[id],
+div[id],
+article[id],
+main[id],
+.gitem[id],
+h1[id],
+h2[id],
+h3[id],
+h4[id] {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 1023px) {
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 156px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 0.5rem 0 0.25rem;
+  }
+  .hero .crumbs {
+    margin-bottom: 0.35rem !important;
+  }
+  .hero h1 {
+    margin-bottom: 0.4rem;
+  }
+  .badge {
+    margin-bottom: 0.35rem;
+  }
+  .rev-line {
+    margin-bottom: 0.35rem;
+  }
+  .hero .lede {
+    margin-bottom: 0.4rem;
+    line-height: 1.48;
+  }
+  .toc-m {
+    margin-top: 0.3rem;
+  }
+  .toc-m + .section {
+    padding-top: 0.3rem;
+  }
+  .mast .wrap {
+    height: 56px;
+  }
+  .jump {
+    top: 56px;
+  }
+  .print-btn {
+    width: 44px;
+    height: 44px;
+  }
+  section[id],
+  div[id],
+  article[id],
+  main[id],
+  .gitem[id],
+  h1[id],
+  h2[id],
+  h3[id],
+  h4[id] {
+    scroll-margin-top: 80px;
+  }
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 152px;
+  }
+}
+@media (max-width: 360px) {
+  .brand b {
+    font-size: 17px;
+  }
+  .mast .wrap {
+    gap: 8px;
+  }
+}
+
+/* Standalone footer, badge, source, and hero-cite links. Links inside sentences stay inline. */
+.site-footer a,
+footer.site a,
+.badge a,
+.src a,
+.hero cite a,
+.disclaim a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Waitlist: the thanks line stays hidden until a real submit. */
+#waitlist-thanks[hidden] {
+  display: none !important;
+}
+#waitlist-thanks.is-visible,
+#waitlist-thanks:target {
+  display: block !important;
+}
+#waitlist-error[hidden] {
+  display: none !important;
+}
+.waitlist-form input[aria-invalid="true"] {
+  border-color: #8a5a12;
+  background: #fffbf2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ask anchor clears the sticky mast and jump bar. */
+section#ask {
+  scroll-margin-top: 240px;
+}
+
+/* Current breadcrumb is not a tap target. */
+.crumb-current {
+  min-height: 0;
+}
+@media (max-width: 400px) {
+  .crumbs {
+    row-gap: 0;
+  }
+  .badge .sep:nth-last-of-type(2) {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    font-size: 0;
+    line-height: 0;
+  }
+  .badge-date {
+    display: inline;
+  }
+}
+
+@media (max-width: 600px) {
+  .usecase-body > p,
+  .example,
+  .example p,
+  .card,
+  .card p,
+  .ans p.rule,
+  .calc .note,
+  .notice,
+  .notice p {
+    font-size: 1rem;
+  }
+  .gloss dd,
+  main table td,
+  main table th {
+    font-size: 1rem;
+  }
+}
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero--home .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero--home .badge { order: 1; }
+  .hero--home h1 { order: 2; }
+  .hero--home .lede { order: 3; }
+  .hero--home .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero--home .who { order: 5; margin: 0.85rem 0 0; }
+  .hero--home .muted { order: 6; }
+  .hero--home h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero--home .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}

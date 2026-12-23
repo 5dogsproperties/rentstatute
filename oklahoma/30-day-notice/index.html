@@ -5,10 +5,858 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oklahoma 30-Day Notice to End a Month-to-Month Lease (§111)</title>
   <meta name="description" content="Month-to-month in Oklahoma: 30 days&#x27; written notice, counted from service; shorter tenancies need 7 days (41 O.S. §111). Entry notice is a separate rule.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+
+
+  <style>
+
+/* RentStatute — Unified Editorial Oklahoma Design System + Print Views */
+:root{
+  --paper:#FAF8F4;
+  --paper-2:#F3EFE6;
+  --card:#FFFFFF;
+  --line:#E2DCD0;
+  --line-2:#D3CBBB;
+  --ink:#141C18;
+  --ink-2:#45524B;
+  --muted:#45524B;
+  --green:#1B4332;
+  --green-d:#133124;
+  --green-tint:#E8F0EA;
+  --accent:#1B4332;
+  --accent-dark:#133124;
+  --gold:#C5922E;
+  --gold-ink:#7C5810;
+  --gold-tint:#FBF3DF;
+  --warn:#5C4109;
+  --warn-bg:#FBF3DF;
+  --border:#E2DCD0;
+  --bg:#FAF8F4;
+  --serif:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font:var(--sans);
+  --r:14px;
+  --r-sm:9px;
+  --radius:14px;
+  --max:760px;
+  --max-wide:1200px;
+  --shadow:0 1px 0 rgba(20,28,24,.04),0 8px 24px -12px rgba(20,28,24,.14);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16.5px/1.62 var(--sans);
+  font-feature-settings:"cv11","ss01";
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:break-word;
+}
+img,svg{max-width:100%;height:auto}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--green-d);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* Universal anchor offset for sticky masthead */
+[id]{scroll-margin-top:84px}
+main[id]:focus{outline:none}
+
+/* Skip link */
+.skip-link,.skip{
+  position:absolute;left:-9999px;top:8px;
+  background:var(--ink);color:#fff;
+  padding:8px 14px;border-radius:8px;
+  font-weight:600;text-decoration:none;z-index:100;
+}
+.skip-link:focus,.skip:focus{left:12px;color:#fff}
+
+/* Layout wraps */
+.wrap{width:min(100% - 2.5rem, var(--max));margin-inline:auto}
+.util .wrap,.mast .wrap,.site-footer .wrap{max-width:var(--max-wide);width:100%;padding:0 28px}
+
+/* Sister-brand top utility switcher */
+.util{background:var(--green-d);color:#E9EFEA;font-size:13px}
+.util .wrap{display:flex;align-items:center;gap:6px;min-height:38px}
+.util a{
+  color:#E9EFEA;text-decoration:none;
+  padding:6px 10px;border-radius:999px;
+  display:inline-flex;gap:7px;align-items:center;white-space:nowrap;
+}
+.util a:hover{background:rgba(255,255,255,.08);color:#fff}
+.util a[aria-current]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.util .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex-shrink:0}
+.util .sep{opacity:.45}
+
+/* Sticky Editorial Masthead */
+.mast{
+  background:rgba(250,248,244,.95);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:40;
+}
+.mast .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand:hover{color:var(--ink)}
+.brand b{font:700 21px/1 var(--serif);letter-spacing:-.01em}
+.brand small{
+  font:500 11px/1 var(--mono);color:var(--ink-2);
+  letter-spacing:.04em;text-transform:uppercase;
+  border-left:1px solid var(--line-2);padding-left:10px;
+}
+.mast-nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.mast-nav a{
+  color:var(--ink);text-decoration:none;
+  font-weight:500;font-size:15px;
+  padding:8px 12px;border-radius:8px;white-space:nowrap;
+}
+.mast-nav a:hover{background:var(--paper-2);color:var(--green-d)}
+.mast-nav a[aria-current="page"]{background:var(--green-tint);color:var(--green-d);font-weight:600}
+
+/* Subtle Print button */
+.print-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:8px;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+  font:500 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.print-btn:hover{background:var(--paper-2);border-color:var(--green);color:var(--green-d)}
+.print-btn svg{flex-shrink:0}
+
+/* Mobile 1-row menu (native details, zero JS) */
+.mob-menu{display:none;position:relative}
+.mob-menu summary{
+  list-style:none;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+}
+.mob-menu summary::-webkit-details-marker{display:none}
+.mob-menu-panel{
+  position:absolute;right:0;top:calc(100% + 8px);
+  min-width:210px;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:0 12px 32px -12px rgba(20,28,24,.28);
+  padding:8px;display:flex;flex-direction:column;gap:2px;z-index:60;
+}
+.mob-menu-panel a{
+  color:var(--ink);text-decoration:none;
+  padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;
+}
+.mob-menu-panel a:hover,.mob-menu-panel a[aria-current="page"]{background:var(--green-tint);color:var(--green-d)}
+.mast-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+@media (min-width:901px){.mast-actions{margin-left:8px}}
+
+/* Print-only header (hidden on screen) */
+.print-meta{display:none}
+
+/* Typography */
+h1,h2,h3,h4{font-family:var(--serif);font-optical-sizing:auto;color:var(--ink);letter-spacing:-.015em}
+h1{font-weight:600;line-height:1.14}
+h2{font-weight:600;line-height:1.22}
+h3{font-weight:600;line-height:1.28}
+
+/* Hero */
+.hero{
+  padding:2.25rem 0 1.25rem;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%);
+}
+.crumbs{
+  font:500 13px/1.4 var(--mono);
+  color:var(--ink-2);
+  margin:0 0 0.85rem !important;
+}
+.crumbs a{color:var(--green);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumb-current{color:var(--ink);font-weight:600}
+
+.badge{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.35rem;
+  font:500 12.5px/1.35 var(--mono);
+  letter-spacing:.02em;
+  color:var(--green-d);
+  background:var(--green-tint);
+  border:1px solid rgba(27,67,50,.18);
+  padding:0.35rem 0.75rem;
+  border-radius:999px;
+  margin-bottom:0.85rem;
+}
+.badge a{color:var(--green-d);font-weight:600;text-decoration:underline}
+.badge-date,.date-nowrap{white-space:nowrap}
+
+.hero h1{
+  margin:0 0 0.85rem;
+  font-size:clamp(1.75rem, 4.2vw, 2.55rem);
+  color:var(--ink);
+}
+.rev-line{
+  font-size:0.9rem;line-height:1.45;color:var(--ink-2);
+  margin:0 0 0.9rem;
+  padding-left:0.85rem;
+  border-left:2px solid var(--gold);
+}
+.hero .lede{
+  font-size:1.1rem;line-height:1.6;
+  color:var(--ink);
+  margin:0 0 1rem;
+  max-width:62ch;
+}
+.hero .lede:last-child{margin-bottom:0.25rem}
+.hero cite{font-style:normal;font-family:var(--mono);font-size:0.85rem;color:var(--ink-2)}
+.hero cite a{color:var(--green);font-weight:500}
+
+.who{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
+.who li{
+  background:var(--green-tint);color:var(--green-d);
+  font:500 0.88rem/1.3 var(--sans);
+  padding:0.35rem 0.8rem;border-radius:999px;
+  border:1px solid rgba(27,67,50,.14);
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:0.4rem;
+  background:var(--green);color:#fff !important;
+  text-decoration:none;font:600 0.95rem/1.2 var(--sans);
+  padding:0.75rem 1.3rem;border-radius:var(--r-sm);border:1px solid var(--green);
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+.btn:hover{background:var(--green-d);border-color:var(--green-d);color:#fff !important}
+.btn-outline{background:var(--card);color:var(--green) !important;border:1.5px solid var(--green)}
+.btn-outline:hover{background:var(--green);color:#fff !important}
+.btn-row{display:flex;flex-wrap:wrap;gap:0.75rem}
+
+/* Sections */
+.section{padding:1.85rem 0}
+.section.lead{padding-top:1.35rem}
+.section + .section{border-top:1px solid var(--line)}
+.section h2{
+  margin:0 0 0.85rem;
+  font-size:clamp(1.3rem, 2.5vw, 1.65rem);
+  color:var(--ink);
+}
+.section h3{margin:1.35rem 0 0.5rem;font-size:1.15rem;color:var(--ink)}
+.section p{margin:0 0 1rem;color:var(--ink)}
+.section ul,.section ol{margin:0 0 1.1rem;padding-left:1.35rem}
+.section li{margin-bottom:0.45rem}
+.section .wrap > p:not(.notice):not(.waitlist-thanks),.section .wrap > ul,.section .wrap > ol{max-width:65ch}
+.muted{color:var(--ink-2)}
+
+/* Cards & grids */
+.card-grid{display:grid;gap:1rem;margin:1.25rem 0}
+@media (min-width:560px){.card-grid{grid-template-columns:1fr 1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.2rem 1.3rem;
+  box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 0.45rem;font-size:1.1rem}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--green)}
+.card p{margin:0;font-size:0.95rem;color:var(--ink-2)}
+
+/* Callouts & Notices */
+.notice{
+  background:var(--gold-tint);
+  border:1px solid rgba(197,146,46,.45);
+  border-left:4px solid var(--gold);
+  color:var(--warn);
+  padding:1rem 1.15rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  font-size:0.94rem;line-height:1.55;
+  margin:1.35rem 0;
+}
+.notice a{color:var(--green-d);font-weight:600}
+
+.example{
+  background:var(--card);border:1px solid var(--line);
+  border-left:4px solid var(--green);
+  border-radius:0 var(--r) var(--r) 0;
+  padding:1.15rem 1.25rem;margin:1.15rem 0;
+  font-size:0.96rem;box-shadow:var(--shadow);
+}
+.example .q{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:0 0 0.5rem;color:var(--ink)}
+.example cite{display:block;margin-top:0.65rem;font-style:normal;font-family:var(--mono);font-size:0.82rem;color:var(--ink-2)}
+
+.local-notes{
+  background:var(--green-tint);border:1px solid rgba(27,67,50,.18);
+  border-radius:var(--r-sm);padding:0.95rem 1.1rem;
+  margin-top:1rem;font-size:0.94rem;color:var(--ink);
+}
+.local-notes strong{display:block;margin-bottom:0.35rem;color:var(--green-d)}
+
+/* Numbered Steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.15rem 0}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1rem}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:0.1rem;
+  width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--green);color:#fff;
+  font:600 0.88rem/1 var(--mono);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Tables */
+.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.25rem 0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:0.94rem;background:var(--card)}
+th,td{padding:0.75rem 0.9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{
+  background:var(--paper-2);
+  font:600 0.82rem/1.3 var(--mono);
+  letter-spacing:.03em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+tr:last-child td{border-bottom:0}
+@media (max-width:559px){
+  table.statute-days,table.statute-days tbody,table.statute-days tr,table.statute-days td{display:block;width:100%}
+  table.statute-days thead{display:none}
+  table.statute-days tr{padding:0.75rem 0.9rem;border-bottom:1px solid var(--line)}
+  table.statute-days td{padding:0.15rem 0;border:0}
+  table.statute-days td:first-child{font-weight:700;color:var(--ink)}
+  table.statute-days td:last-child::before{content:"Source: ";color:var(--ink-2);font-family:var(--mono);font-size:0.82rem}
+}
+
+/* Usecase & FAQ details */
+details.usecase{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);margin-bottom:0.85rem;
+  box-shadow:0 1px 0 rgba(20,28,24,.03);
+}
+details.usecase summary{
+  cursor:pointer;padding:1rem 1.2rem;
+  font-weight:600;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+details.usecase summary::-webkit-details-marker{display:none}
+details.usecase summary::after{
+  content:"+";font:500 1.25rem/1 var(--mono);color:var(--green);flex-shrink:0;
+}
+details.usecase[open] summary::after{content:"−"}
+.usecase-body{padding:0 1.2rem 1.25rem;border-top:1px solid var(--line)}
+.usecase-body > p{margin:0.9rem 0 0.7rem;color:var(--ink-2);font-size:0.96rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.15rem 1.3rem;margin-bottom:0.95rem;
+}
+.faq-item h2,.faq-item h3{margin:0 0 0.5rem;font-size:1.12rem}
+.faq-item p:last-child{margin-bottom:0}
+
+/* Desktop floating TOC & Mobile TOC dropdown */
+.toc{display:none}
+@media (min-width:1240px){
+  .toc{
+    display:block;position:fixed;top:120px;
+    left:calc(50% + 408px);width:210px;
+    max-height:calc(100vh - 120px);overflow-y:auto;
+    font-size:0.84rem;line-height:1.4;
+  }
+  .toc ol{list-style:none;margin:0;padding:0 0 0 0.9rem;border-left:2px solid var(--line-2)}
+  .toc li{margin:0 0 0.55rem}
+  .toc a{color:var(--ink-2);text-decoration:none}
+  .toc a:hover{color:var(--green);text-decoration:underline}
+}
+.toc-m{
+  width:min(100% - 2.5rem, var(--max));
+  margin:1rem auto 0;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-sm);box-shadow:var(--shadow);
+}
+.toc-m summary{
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  min-height:44px;padding:0 1rem;
+  font:600 0.92rem/1.2 var(--sans);color:var(--green-d);list-style:none;
+}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:"+";font:500 1.2rem/1 var(--mono);color:var(--green)}
+.toc-m[open] summary::after{content:"−"}
+.toc-m ol{list-style:none;margin:0;padding:0 1rem 0.75rem;font-size:0.93rem;border-top:1px solid var(--line)}
+.toc-m li a{display:block;padding:0.45rem 0;color:var(--green);text-decoration:none}
+.toc-m li a:hover{text-decoration:underline}
+@media (min-width:1240px){.toc-m{display:none}}
+
+/* Waitlist form (root index.html) */
+.waitlist-form{margin:1.1rem 0 1.35rem;max-width:30rem}
+.waitlist-form .form-field{margin:0 0 1rem}
+.waitlist-form label{display:block;font-weight:600;font-size:0.95rem;margin:0 0 0.35rem;color:var(--ink)}
+.waitlist-form .optional{font-weight:400;color:var(--ink-2)}
+.waitlist-form input[type="email"],.waitlist-form input[type="text"],.waitlist-form textarea{
+  width:100%;min-height:44px;padding:0.65rem 0.85rem;
+  font:inherit;color:var(--ink);background:var(--card);
+  border:1.5px solid var(--line-2);border-radius:var(--r-sm);
+}
+.waitlist-form input:focus,.waitlist-form textarea:focus{border-color:var(--green)}
+.waitlist-form .botcheck{position:absolute;left:-9999px;width:24px;height:24px}
+.waitlist-thanks{
+  background:var(--green-tint);border:1px solid rgba(27,67,50,.28);
+  color:var(--green-d);padding:0.95rem 1.1rem;border-radius:var(--r-sm);font-weight:500;
+}
+.waitlist-fallback{font-size:0.92rem;color:var(--ink-2)}
+
+/* Footer */
+.site-footer{
+  margin-top:2.5rem;padding:1.75rem 0 2.25rem;
+  border-top:1px solid var(--line);
+  background:var(--paper-2);
+  font-size:0.88rem;color:var(--ink-2);
+}
+.site-footer a{color:var(--green);text-decoration:none}
+.site-footer a:hover{text-decoration:underline;color:var(--green-d)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:0.6rem 1.5rem;justify-content:space-between;align-items:center}
+
+/* Responsive (1-row mobile header at <=900px) */
+@media (max-width:900px){
+  .wrap{width:min(100% - 2rem, var(--max))}
+  .util .wrap,.mast .wrap,.site-footer .wrap{padding:0 18px}
+  .util .label-long{display:none}
+  .mast .wrap{height:55px;gap:10px}
+  .brand b{font-size:19px}
+  .brand small{display:none}
+  .mast-nav{display:none}
+  .mob-menu{display:block}
+  .print-btn .print-label{display:none}
+  .print-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:10px}
+  [id]{scroll-margin-top:74px}
+  .hero{padding:1.4rem 0 1rem}
+  .hero h1{font-size:1.55rem}
+  .toc-m{width:min(100% - 2rem, var(--max))}
+  .section{padding:1.35rem 0}
+}
+@media (max-width:480px){
+  .util{font-size:12.5px}
+  .util .wrap{gap:2px}
+  .util a{padding:6px 8px}
+}
+@media (max-width:360px){
+  .util a{padding:6px 6px}
+  .brand b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Clean @media print views */
+@page{margin:0.65in}
+@media print{
+  .util,.mast,.skip-link,.skip,.toc,.toc-m,.print-btn,.mob-menu,.btn-row,.waitlist-form,#waitlist,.site-footer{display:none !important}
+  body{background:#fff !important;color:#000 !important;font:400 10.5pt/1.45 var(--sans) !important}
+  .wrap{width:100% !important;max-width:none !important;padding:0 !important;margin:0 !important}
+  .print-meta{
+    display:block !important;
+    border-bottom:1.5pt solid #000;
+    padding-bottom:8pt;margin-bottom:14pt;
+    color:#000 !important;
+  }
+  .print-meta .pm-brand{font:700 10pt/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+  .print-meta .pm-title{font:700 14pt/1.2 var(--serif);margin:3pt 0 4pt}
+  .print-meta .pm-row{font:400 8.5pt/1.35 var(--mono);color:#222 !important;overflow-wrap:anywhere}
+  .hero{background:#fff !important;border:0 !important;padding:0 0 10pt !important}
+  .hero h1{font-size:18pt !important;color:#000 !important;margin-bottom:6pt !important}
+  .badge{background:#fff !important;color:#000 !important;border:1pt solid #666 !important}
+  .rev-line{border-left:2pt solid #444 !important;color:#222 !important}
+  .section{padding:10pt 0 !important;border-top:0.5pt solid #ccc !important}
+  .section .wrap > p,.section .wrap > ul,.section .wrap > ol{max-width:none !important}
+  h1,h2,h3,h4{color:#000 !important;break-after:avoid;page-break-after:avoid}
+  a{color:#000 !important;text-decoration:underline}
+  .card,.notice,.example,.local-notes,.faq-item,details.usecase{
+    background:#fff !important;color:#000 !important;
+    border:1pt solid #888 !important;box-shadow:none !important;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .notice{border-left:3pt solid #000 !important}
+  .table-wrap{overflow:visible !important;border:1pt solid #888 !important}
+  table{font-size:9.5pt !important}
+  th{background:#f2f2f2 !important;color:#000 !important}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  .steps li::before{background:#fff !important;color:#000 !important;border:1pt solid #000 !important}
+}
+
+/* Award-round craft: targets, type, anchors, form errors.
+   Loaded after styles.css and the Oklahoma inline sheet. */
+
+body {
+  font-size-adjust: from-font;
+}
+h1, h2, h3, h4,
+.brand b,
+.plain p,
+blockquote,
+.res-date,
+.ans .big b {
+  font-size-adjust: from-font;
+  text-wrap: balance;
+}
+.eyebrow,
+.rev-line,
+.lede,
+.sec-head p,
+.calc label,
+.hint {
+  text-wrap: balance;
+}
+p, li, blockquote, dd, .one, .rule, .disclaim, .notice {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #e8f0ea;
+  color: #141c18;
+}
+input, textarea {
+  caret-color: #1b4332;
+}
+
+/* Logo stays square. Brand stays one line. The link's hit area is 44px; the mark stays 34px. */
+.brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.brand b {
+  white-space: nowrap;
+}
+.brand svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  max-width: none;
+  flex: 0 0 34px;
+  aspect-ratio: 1 / 1;
+}
+
+/* 44px primary controls and navigation, including title and sidebar links.
+   Wrapping links stay block so their words can break inside the column. */
+.util a,
+.mast-nav a,
+.nav a,
+.mob-menu summary,
+.iconbtn,
+.print-btn,
+.btn,
+.btn.sm,
+.chip,
+.seg button,
+.toc-m summary,
+.jump summary,
+.tg .pick button,
+.skip-link,
+.skip,
+.card h3 a,
+.crumbs,
+.crumbs a,
+.crumb-current {
+  box-sizing: border-box;
+}
+.util a,
+.mast-nav a,
+.nav a,
+.btn,
+.chip,
+.seg button,
+.tg .pick button,
+.card h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.mast-nav a,
+.nav a,
+.chip,
+.seg button,
+.btn {
+  white-space: nowrap;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+.crumbs a,
+.crumb-current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.toc a,
+.toc-m li a,
+.rail li a,
+.jump nav a,
+.mob-menu-panel a {
+  display: block;
+  min-height: 44px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 20px;
+  box-sizing: border-box;
+}
+.toc-m summary,
+.jump summary,
+.mob-menu summary,
+.skip-link,
+.skip {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.jump summary,
+.toc-m summary {
+  display: flex;
+  align-items: center;
+}
+.mob-menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.iconbtn {
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.cmd .go,
+.cmd input,
+.print-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.print-btn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.card > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.util .sep {
+  opacity: 1;
+}
+.badge {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+.cmd input {
+  min-width: 0;
+}
+.calc input[type="date"],
+.waitlist-form input[type="email"],
+.waitlist-form input[type="text"],
+.waitlist-form textarea {
+  min-height: 44px;
+}
+
+/* Anchors clear the sticky mast. Pages with the jump bar clear both bars. */
+section[id],
+div[id],
+article[id],
+main[id],
+.gitem[id],
+h1[id],
+h2[id],
+h3[id],
+h4[id] {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 1023px) {
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 156px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 0.5rem 0 0.25rem;
+  }
+  .hero .crumbs {
+    margin-bottom: 0.35rem !important;
+  }
+  .hero h1 {
+    margin-bottom: 0.4rem;
+  }
+  .badge {
+    margin-bottom: 0.35rem;
+  }
+  .rev-line {
+    margin-bottom: 0.35rem;
+  }
+  .hero .lede {
+    margin-bottom: 0.4rem;
+    line-height: 1.48;
+  }
+  .toc-m {
+    margin-top: 0.3rem;
+  }
+  .toc-m + .section {
+    padding-top: 0.3rem;
+  }
+  .mast .wrap {
+    height: 56px;
+  }
+  .jump {
+    top: 56px;
+  }
+  .print-btn {
+    width: 44px;
+    height: 44px;
+  }
+  section[id],
+  div[id],
+  article[id],
+  main[id],
+  .gitem[id],
+  h1[id],
+  h2[id],
+  h3[id],
+  h4[id] {
+    scroll-margin-top: 80px;
+  }
+  body:has(.jump) :is(section[id], div[id], article[id], main[id], .gitem[id], h1[id], h2[id], h3[id], h4[id]) {
+    scroll-margin-top: 152px;
+  }
+}
+@media (max-width: 360px) {
+  .brand b {
+    font-size: 17px;
+  }
+  .mast .wrap {
+    gap: 8px;
+  }
+}
+
+/* Standalone footer, badge, source, and hero-cite links. Links inside sentences stay inline. */
+.site-footer a,
+footer.site a,
+.badge a,
+.src a,
+.hero cite a,
+.disclaim a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+/* Waitlist: the thanks line stays hidden until a real submit. */
+#waitlist-thanks[hidden] {
+  display: none !important;
+}
+#waitlist-thanks.is-visible,
+#waitlist-thanks:target {
+  display: block !important;
+}
+#waitlist-error[hidden] {
+  display: none !important;
+}
+.waitlist-form input[aria-invalid="true"] {
+  border-color: #8a5a12;
+  background: #fffbf2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ask anchor clears the sticky mast and jump bar. */
+section#ask {
+  scroll-margin-top: 240px;
+}
+
+/* Current breadcrumb is not a tap target. */
+.crumb-current {
+  min-height: 0;
+}
+@media (max-width: 400px) {
+  .crumbs {
+    row-gap: 0;
+  }
+  .badge .sep:nth-last-of-type(2) {
+    display: block;
+    flex-basis: 100%;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    font-size: 0;
+    line-height: 0;
+  }
+  .badge-date {
+    display: inline;
+  }
+}
+
+@media (max-width: 600px) {
+  .usecase-body > p,
+  .example,
+  .example p,
+  .card,
+  .card p,
+  .ans p.rule,
+  .calc .note,
+  .notice,
+  .notice p {
+    font-size: 1rem;
+  }
+  .gloss dd,
+  main table td,
+  main table th {
+    font-size: 1rem;
+  }
+}
+
+/* Wave 1: citation wraps, focus, search hits, stable copy label, home CTA. */
+:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 2px;
+}
+.badge a,
+.src a,
+a.cite-link {
+  white-space: nowrap;
+}
+.crumbs,
+.badge {
+  max-width: 100%;
+}
+mark.hit {
+  background: #f3d999;
+  color: #141c18;
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+#copy {
+  min-width: 8.75rem;
+}
+#copy span {
+  display: inline-block;
+  min-width: 4.75rem;
+  text-align: center;
+}
+@media (max-width: 360px) {
+  .hero--home .wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero--home .badge { order: 1; }
+  .hero--home h1 { order: 2; }
+  .hero--home .lede { order: 3; }
+  .hero--home .btn-row { order: 4; margin-top: 0.85rem; }
+  .hero--home .who { order: 5; margin: 0.85rem 0 0; }
+  .hero--home .muted { order: 6; }
+  .hero--home h1 { font-size: 1.42rem; line-height: 1.16; }
+  .hero--home .lede { font-size: 1rem; line-height: 1.45; margin-bottom: 0; }
+}
+</style>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/favicon-16.png" type="image/png" sizes="16x16">
@@ -23,14 +871,6 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Oklahoma 30-Day Notice to End a Month-to-Month Tenancy (Landlord Guide)", "description": "Oklahoma landlord tenant act 30 day notice: when 30 days applies, 7-day and fixed-term rules, how to serve under 41 O.S. §111(E), holdovers, cited and dated.", "url": "https://rentstatute.com/oklahoma/30-day-notice/", "mainEntityOfPage": "https://rentstatute.com/oklahoma/30-day-notice/", "datePublished": "2026-10-27", "dateModified": "2026-12-07", "inLanguage": "en-US", "author": {"@type": "Organization", "name": "RentStatute", "url": "https://rentstatute.com/"}, "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RentStatute", "item": "https://rentstatute.com/"}, {"@type": "ListItem", "position": 2, "name": "Oklahoma", "item": "https://rentstatute.com/oklahoma/"}, {"@type": "ListItem", "position": 3, "name": "30-day notice", "item": "https://rentstatute.com/oklahoma/30-day-notice/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much notice does an Oklahoma landlord have to give to end a month-to-month tenancy?", "acceptedAnswer": {"@type": "Answer", "text": "30 days' written notice, counted from the date of service (41 O.S. §111)."}}, {"@type": "Question", "name": "Do I have to give notice when a fixed-term lease ends in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "Under 41 O.S. §111, a fixed-term tenancy ends on its end date without notice unless the lease says otherwise. Read your lease's notice and renewal clauses."}}, {"@type": "Question", "name": "Can I text or email a 30-day notice in Oklahoma?", "acceptedAnswer": {"@type": "Answer", "text": "41 O.S. §111 subsection (E) sets the order: personal delivery; if the tenant can't be found, a household family member over 12; otherwise posting plus certified mail or USPS Firm Mailing Book. Text and email are not on that list; ask a licensed Oklahoma attorney before relying on them."}}, {"@type": "Question", "name": "Can I give a 30-day notice for any reason?", "acceptedAnswer": {"@type": "Answer", "text": "The statute pack used for this page does not cover retaliation or discrimination limits on ending a tenancy. Fair Housing Act rules and lease terms can apply; ask a licensed Oklahoma attorney."}}]}</script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR6F1B2NFM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZR6F1B2NFM');
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -56,7 +896,7 @@
     <section class="hero">
       <div class="wrap">
         <p class="muted crumbs" style="font-size:0.9rem;margin:0 0 0.75rem"><a href="/">RentStatute</a> › <a href="/oklahoma/">Oklahoma</a> › <span class="crumb-current" aria-current="page">30-day notice</span></p>
-        <span class="badge">Oklahoma · 41 O.S. §111 · last checked <span class="badge-date">2026-11-28</span></span>
+        <span class="badge">Oklahoma<span class="sep" aria-hidden="true"> · </span>41 O.S. §111<span class="sep" aria-hidden="true"> · </span>last checked <span class="badge-date">2026-11-28</span></span>
         <h1>Oklahoma 30-Day Notice to End a Month-to-Month Tenancy (Landlord Guide)</h1>
         <p class="rev-line">Written for landlords by John Ogorzalek, who has owned 300+ rental units since 2014. He is not a lawyer, and this is not legal advice.</p>
       </div>
@@ -187,6 +1027,6 @@
       <span><a href="/oklahoma/">Oklahoma guide</a> · <a href="https://oklandlordhub.com/">OK Landlord Hub</a> · <a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a></span>
     </div>
   </footer>
-<script data-goatcounter="https://5dogsproperties.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js" defer></script>
 </body>
 </html>

@@ -136,16 +136,21 @@
     io.observe(form);
   });
 
-  var fontCss = "/* Self-hosted Fraunces, Inter, and JetBrains Mono. Latin subset. font-display: swap. */\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: italic;\n  font-weight: 500 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/fraunces-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: normal;\n  font-weight: 500 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/fraunces-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: italic;\n  font-weight: 400 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/inter-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: normal;\n  font-weight: 400 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/inter-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"JetBrains Mono\";\n  font-style: normal;\n  font-weight: 400 500;\n  font-display: optional;\n  src: url(\"/assets/fonts/jetbrains-mono-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n";
+  var fontCss = "/* Self-hosted Fraunces, Inter, and JetBrains Mono. Latin subset. font-display: optional. */\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: italic;\n  font-weight: 500 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/fraunces-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Fraunces\";\n  font-style: normal;\n  font-weight: 500 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/fraunces-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: italic;\n  font-weight: 400 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/inter-italic-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"Inter\";\n  font-style: normal;\n  font-weight: 400 700;\n  font-display: optional;\n  src: url(\"/assets/fonts/inter-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n@font-face {\n  font-family: \"JetBrains Mono\";\n  font-style: normal;\n  font-weight: 400 500;\n  font-display: optional;\n  src: url(\"/assets/fonts/jetbrains-mono-latin.woff2\") format(\"woff2\");\n  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;\n}\n";
   function loadFonts() {
     if (document.getElementById("rs-fonts")) return;
+    var css = fontCss;
+    if (document.getElementById("rs-critical")) {
+      css = css.replace(/@font-face \{\n  font-family: "Fraunces";[\s\S]*?\}\n/g, "");
+    }
     var s = document.createElement("style");
     s.id = "rs-fonts";
-    s.appendChild(document.createTextNode(fontCss));
+    s.appendChild(document.createTextNode(css));
     document.head.appendChild(s);
   }
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { setTimeout(loadFonts, 50); });
+  afterLoad(function () {
+    if (window.requestIdleCallback) requestIdleCallback(loadFonts, { timeout: 2500 });
+    else setTimeout(loadFonts, 1);
   });
 
 })();

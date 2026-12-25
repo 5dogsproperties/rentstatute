@@ -393,10 +393,13 @@ document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener(
  }
  btn.addEventListener("click",function(){setFlip(btn.getAttribute("aria-pressed")!=="true")});
 })();
-if(qi)run(qi.value);
+function bootAsk(){if(qi)run(qi.value)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootAsk);
+else requestAnimationFrame(bootAsk);
 function bootBelowFold(){if($("d1"))calc();if($("st-pick"))renderSt();renderIndex();renderGloss()}
-if(document.readyState==="complete")bootBelowFold();
-else window.addEventListener("load",bootBelowFold);
+function scheduleBelowFold(){setTimeout(bootBelowFold,0)}
+if(document.readyState==="complete")scheduleBelowFold();
+else window.addEventListener("load",scheduleBelowFold);
 function bindHubUpdates(){
  var form=$("hub-updates-form");
  if(!form)return;

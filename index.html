@@ -1301,6 +1301,11 @@ details.usecase,
   font-display: optional;
   src: url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2");
 }
+h1 em {
+  font-style: italic;
+  line-height: 1.04;
+  font-synthesis: none;
+}
 @font-face {
   font-family: "Fraunces";
   font-style: normal;
@@ -1311,7 +1316,6 @@ details.usecase,
 h1, h2, h3, .brand b, h1 em {
   font-family: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
 }
-#ask h1 { min-height: 3.15em; }
 .eyebrow { gap: 8px 10px; }
 .eyebrow .date-nowrap { display: inline-block; }
 

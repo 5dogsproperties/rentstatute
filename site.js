@@ -172,11 +172,10 @@
   }, true);
   document.addEventListener("touchmove", function (e) {
     if (!menuLocked) return;
-    var inside = false;
-    mobileMenus().forEach(function (menu) {
-      if (menu.open && menu.contains(e.target)) inside = true;
-    });
-    if (!inside) e.preventDefault();
+    var panel = openMenuPanel();
+    var touch = e.touches && e.touches[0];
+    if (panel && touch && pointInRect(touch.clientX, touch.clientY, panel.getBoundingClientRect())) return;
+    e.preventDefault();
   }, { passive: false });
 
   document.addEventListener("keydown", function (e) {
@@ -232,11 +231,46 @@
   }
   scheduleAnalytics();
 
-  document.addEventListener("pointerdown", function (e) {
+  var menuPointer = null;
+  function pointInRect(x, y, rect) {
+    return rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  }
+  function openMenuPanel() {
+    var panel = null;
     mobileMenus().forEach(function (menu) {
-      if (menu.open && !menu.contains(e.target)) menu.open = false;
+      if (!menu.open || panel) return;
+      panel = menu.querySelector(".mob-menu-panel, nav") || menu;
     });
-    syncMenuLock();
+    return panel;
+  }
+  function outsideMenuTap(x, y) {
+    var panel = openMenuPanel();
+    if (pointInRect(x, y, panel && panel.getBoundingClientRect())) return false;
+    var toggles = document.querySelectorAll("details.mob-menu summary, details#jumpd summary, button[aria-label='Menu']");
+    for (var i = 0; i < toggles.length; i++) {
+      if (pointInRect(x, y, toggles[i].getBoundingClientRect())) return false;
+    }
+    return true;
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (!menuLocked) return;
+    menuPointer = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      outside: outsideMenuTap(e.clientX, e.clientY)
+    };
+  });
+  document.addEventListener("pointerup", function (e) {
+    if (!menuPointer || e.pointerId !== menuPointer.id) return;
+    var start = menuPointer;
+    menuPointer = null;
+    if (!menuLocked || !start.outside) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) return;
+    if (outsideMenuTap(e.clientX, e.clientY)) closeMobileMenus();
+  });
+  document.addEventListener("pointercancel", function (e) {
+    if (menuPointer && e.pointerId === menuPointer.id) menuPointer = null;
   });
   addEventListener("scroll", function () {
     if (menuLocked) return;

@@ -4,6 +4,12 @@
 <meta name="google-site-verification" content="743L6mstXKd1lOTclPl0C3BLfo6pj5KN4j8V_lOBXwE" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1B4332" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+
   <title>Oklahoma Landlord Law in Plain English | RentStatute</title>
   <meta name="description" content="Oklahoma landlord question? Get plain-English next steps with the statute cited and a last-checked date. Informational only, not legal advice.">
 
@@ -1266,6 +1272,376 @@ details.usecase,
 }
 
 </style>
+<style id="rs-mobile-award">
+/* Mobile award: picker, tabs, hero, flip card, dark mode, CLS. */
+
+:root { color-scheme: light dark; }
+@font-face {
+  font-family: "Fraunces Fallback";
+  font-style: italic;
+  font-weight: 500 700;
+  src: local("Liberation Serif Italic"), local("Times New Roman Italic"), local("Times New Roman"), local("Georgia");
+  size-adjust: 113.7%;
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Fallback";
+  font-style: normal;
+  font-weight: 500 700;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Georgia");
+  size-adjust: 112%;
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2");
+}
+h1 em {
+  font-style: italic;
+  line-height: 1.04;
+  font-synthesis: none;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url("/assets/fonts/fraunces-latin.woff2") format("woff2");
+}
+h1, h2, h3, .brand b, h1 em {
+  font-family: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
+}
+.eyebrow { gap: 8px 10px; }
+.eyebrow .date-nowrap { display: inline-block; }
+
+#st-pick button,
+#st-pick a {
+  column-gap: .5rem;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  #st-pick button,
+  #st-pick a {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 2px;
+  }
+  #calculator [role=tablist] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  #calculator [role=tablist]::-webkit-scrollbar { display: none; }
+  #calculator [role=tab] {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+.h-captcha { min-height: 78px; }
+
+input, select, textarea { font-size: 16px; }
+.cmd input { font-size: 16px; }
+
+.hero--home h1 {
+  font-size: clamp(2rem, 8.5vw, 2.75rem) !important;
+  line-height: 1.08 !important;
+}
+.cmd{margin-top:12px;background:var(--card,#fff);border:1.5px solid var(--ink,#141C18);border-radius:16px;box-shadow:6px 6px 0 var(--green-d,#133124);display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px}
+.cmd:focus-within{box-shadow:3px 3px 0 var(--green-d,#133124);outline:3px solid var(--gold,#C5922E);outline-offset:3px}
+.cmd input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px/1.2 var(--sans,Inter,sans-serif);color:var(--ink,#141C18);padding:12px 0}
+.cmd input::placeholder{color:#5F6B64}
+.cmd kbd{font:500 12px/1 var(--mono,monospace);color:var(--ink-2,#45524B);border:1px solid var(--line-2,#D3CBBB);border-bottom-width:2px;border-radius:6px;padding:5px 7px;background:var(--paper,#FAF8F4)}
+.cmd .go{padding:12px 14px;border-radius:11px}
+.hint{font-size:13.5px;color:var(--ink-2,#45524B);margin:8px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips .chip{font-size:13px;padding:8px 11px}
+.chip{font:500 14px/1 var(--sans,Inter,sans-serif);padding:9px 13px;border-radius:999px;border:1px solid var(--line-2,#D3CBBB);background:var(--card,#fff);color:var(--ink,#141C18);cursor:pointer;white-space:nowrap}
+.btn.ghost,.btn.ghost:hover{background:var(--card,#fff);color:var(--green,#1B4332)!important;border:1px solid var(--line-2,#D3CBBB)}
+html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;width:100%;z-index:80}
+.ans{padding:18px 16px 16px;position:relative;min-height:220px}
+.ans-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ans-k{font:500 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#45524B)}
+.ans h2{font-size:22px;margin:10px 0 0}
+.ans .big{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px;padding:10px 12px;background:var(--green-tint,#E8F0EA);border-radius:12px;border:1px solid #CFE0D4}
+.ans .big b{font:600 30px/1 var(--serif,Georgia,serif);color:var(--green-d,#133124);letter-spacing:-.02em}
+.ans .big span{font-size:14.5px;color:var(--ink,#141C18);line-height:1.35}
+.ans p.rule{margin:10px 0 0;color:var(--ink,#141C18);font-size:15.5px}
+.ans .cite{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-2,#D3CBBB);font:500 13px/1.3 var(--mono,monospace);color:var(--ink,#141C18)}
+.ans .cite .v{color:var(--ink-2,#45524B)}
+.ans .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.ans .nores{color:var(--ink-2,#45524B)}
+.empty{display:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans,Inter,sans-serif);padding:6px 10px;border-radius:999px;background:var(--gold-tint,#FBF3DF);color:var(--gold-ink,#7C5810);border:1px solid #EBD9AE;white-space:nowrap}
+.pill.green{background:var(--green-tint,#E8F0EA);color:var(--green,#1B4332);border-color:#CFE0D4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono,monospace);font-size:.88em}
+@media (max-width:760px){.cmd kbd{display:none}.cmd .go .t{display:none}}
+.hero--home {
+  position: relative;
+  overflow: hidden;
+}
+.hero--home .topo {
+  position: absolute;
+  right: -140px;
+  top: -48px;
+  width: min(720px, 140vw);
+  opacity: .28;
+  pointer-events: none;
+}
+.hero--home .wrap { position: relative; }
+.hero--home .lede { margin-bottom: .7rem; }
+.hero--home .cmd { margin-top: .35rem; }
+.hero--home .chips { margin-top: .55rem; }
+.hero--home .ans { margin-top: .75rem; padding: 16px 16px 14px; }
+.hero--home .ans h2 { font-size: 1.2rem; margin-top: 8px; }
+.hero--home .ans .big { margin: 10px 0 4px; padding: 10px 12px; }
+.hero--home .ans .big b { font-size: 1.7rem; }
+.hero--home .btn-row { margin-top: .85rem; }
+.hero--home .who { margin: .85rem 0 0; }
+
+.ans .nores a,
+#a-none a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.near-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+  margin: .2rem 0 .15rem;
+}
+
+.flip-wrap { margin: .75rem 0 0; }
+.flip-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2, #D3CBBB);
+  background: var(--card, #fff);
+  color: var(--ink, #141C18);
+  font: 600 14px/1.2 var(--sans, Inter, sans-serif);
+  cursor: pointer;
+}
+.flip-card { perspective: 900px; margin-top: .45rem; }
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .45s ease;
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #E2DCD0);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow, 0 8px 24px -12px rgba(20,28,24,.14));
+}
+.flip-statute { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-k {
+  margin: 0 0 .4rem;
+  font: 600 11.5px/1.2 var(--mono, "JetBrains Mono", monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-2, #45524B);
+}
+.flip-face p, .flip-face blockquote {
+  margin: 0 0 .45rem;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--ink, #141C18);
+}
+.flip-face blockquote {
+  padding-left: .7rem;
+  border-left: 3px solid var(--gold, #C5922E);
+}
+.flip-face mark.sync {
+  background: var(--gold-tint, #FBF3DF);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+  border-bottom: 2px solid var(--gold, #C5922E);
+}
+.flip-face mark.sync.lit {
+  background: #F3D999;
+  box-shadow: 0 0 0 2px var(--gold, #C5922E);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner { transition: none; transform: none !important; }
+  .flip-statute { transform: none; }
+  .flip-card:not(.is-flipped) .flip-statute,
+  .flip-card.is-flipped .flip-plain { display: none; }
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .85rem;
+  align-items: center;
+}
+.date-nowrap { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .hero--home { padding: .4rem 0 .55rem; }
+  .hero--home h1 { margin-bottom: .28rem; }
+  .hero--home .badge { margin-bottom: .28rem; }
+  .hero--home .lede { font-size: .95rem; line-height: 1.38; margin-bottom: .4rem; }
+  .hero--home .wrap { display: flex; flex-direction: column; }
+  .hero--home .badge { order: 1; }
+  .hero--home h1 { order: 2; }
+  .hero--home .cmd { order: 3; }
+  .hero--home .hint { order: 4; }
+  .hero--home .chips { order: 5; }
+  .hero--home .flip-wrap { order: 6; margin-top: .55rem; }
+  .hero--home [aria-live="polite"] { order: 7; }
+  .hero--home .lede { order: 8; }
+  .hero--home .btn-row { order: 9; }
+  .hero--home .hero-hub-link { order: 10; }
+  .hero--home .who { order: 11; }
+  .hero--home .muted { order: 12; }
+}
+@media (max-width: 360px) {
+  .hero--home { padding: .22rem 0 .35rem; }
+  .hero--home h1 { margin-bottom: .16rem; }
+  .hero--home .badge { margin-bottom: .18rem; }
+  .hero--home .cmd { margin-top: .18rem; }
+  .hero--home .hint { margin-top: .28rem; font-size: 12.5px; }
+  .hero--home .chips { margin-top: .32rem; gap: 5px; }
+  .hero--home .ans { margin-top: .38rem; min-height: 0; padding: 12px 12px 10px; }
+  .hero--home .wrap { display: flex; flex-direction: column; }
+  .hero--home .badge { order: 1; }
+  .hero--home h1 { order: 2; }
+  .hero--home .cmd { order: 3; }
+  .hero--home .hint { order: 4; }
+  .hero--home .chips { order: 5; }
+  .hero--home .flip-wrap { order: 6; }
+  .hero--home [aria-live="polite"] { order: 7; }
+  .hero--home .lede { order: 8; }
+  .hero--home .btn-row { order: 9; margin-top: 0.7rem; }
+  .hero--home .hero-hub-link { order: 10; }
+  .hero--home .who { order: 11; margin: 0.7rem 0 0; }
+  .hero--home .muted { order: 12; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0f1512;
+    --paper-2: #17201b;
+    --card: #1d2822;
+    --line: rgba(232,239,233,0.14);
+    --line-2: rgba(232,239,233,0.22);
+    --ink: #e8efe9;
+    --ink-2: #b4c4b9;
+    --muted: #b4c4b9;
+    --green: #7fc8a0;
+    --green-d: #a8d9bc;
+    --green-tint: #1d2822;
+    --accent: #7fc8a0;
+    --accent-dark: #a8d9bc;
+    --gold: #e0b45a;
+    --gold-ink: #e0b45a;
+    --gold-tint: #2a2416;
+    --warn: #e0b45a;
+    --warn-bg: #2a2416;
+    --border: rgba(232,239,233,0.14);
+    --bg: #0f1512;
+    --shadow: 0 1px 0 rgba(0,0,0,.35), 0 10px 28px -18px rgba(0,0,0,.55);
+    color-scheme: dark;
+  }
+  html, body { background: #0f1512; color: #e8efe9; }
+  a { color: #7fc8a0; }
+  a:hover { color: #a8d9bc; }
+  h1, h2, h3, h4, .brand, .brand b { color: #e8efe9; }
+  .mast { background: rgba(15,21,18,.95); border-bottom-color: rgba(232,239,233,0.14); }
+  .util { background: #0b100e; color: #e8efe9; }
+  .util a { color: #e8efe9; }
+  .hero, .hero--home { background: linear-gradient(180deg, #0f1512 0%, #17201b 100%); border-bottom-color: rgba(232,239,233,0.14); }
+  .card, .ans, .calc, .tg, .example, .faq-item, details.usecase, .gitem, .grp, .timeline, .flip-face, .mob-menu-panel, .jump nav, .toc-m, .hub-optin {
+    background: #1d2822;
+    border-color: rgba(232,239,233,0.14);
+    color: #e8efe9;
+  }
+  .btn:not(.ghost):not(.btn-outline), .chip[aria-pressed="true"], .chip[aria-selected="true"] {
+    background: #7fc8a0 !important;
+    border-color: #7fc8a0 !important;
+    color: #0f1512 !important;
+  }
+  .btn:not(.ghost):not(.btn-outline):hover { background: #a8d9bc !important; border-color: #a8d9bc !important; color: #0f1512 !important; }
+  .btn-outline, .btn.ghost, .chip, .print-btn, .iconbtn, .mob-menu summary, .flip-toggle, .seg button {
+    background: #17201b !important;
+    color: #e8efe9 !important;
+    border-color: rgba(232,239,233,0.22);
+  }
+  .btn-outline:hover, .btn.ghost:hover { background: #7fc8a0 !important; color: #0f1512 !important; }
+  .cmd { background: #1d2822; border-color: #e8efe9; box-shadow: 6px 6px 0 #0b100e; }
+  .cmd input { color: #e8efe9; }
+  .cmd input::placeholder { color: #b4c4b9; }
+  .muted, .lede, .hint, .rev-line, .crumbs, .calc .note, .calc-disclaim, .hub-optin-lede, .hub-optin-privacy, .site-footer, footer.site, .disclaim, .src, .sync-hint, .pane-lab, .rail li a, .rail-title {
+    color: #b4c4b9;
+  }
+  .badge, .who li, .pill.green, .calc-remain, .local-notes, .waitlist-thanks {
+    background: #17201b;
+    color: #a8d9bc;
+    border-color: rgba(232,239,233,0.14);
+  }
+  .notice, .res-extra, .pill {
+    background: #2a2416;
+    color: #e0b45a;
+    border-color: rgba(224,180,90,.4);
+  }
+  .ans .big { background: #17201b; border-color: rgba(232,239,233,0.14); }
+  .ans .big b, .res-date, h1 em { color: #7fc8a0; }
+  .calc .out { background: linear-gradient(180deg, #1d2822, #17201b); }
+  .calc input[type=date], .waitlist-form input, .waitlist-form textarea, .hub-optin input[type="email"] {
+    background: #17201b;
+    color: #e8efe9;
+    border-color: rgba(232,239,233,0.22);
+  }
+  .seg { background: #17201b; border-color: rgba(232,239,233,0.14); }
+  .seg button[aria-selected="true"], .seg button[aria-pressed="true"] {
+    background: #1d2822;
+    color: #e8efe9;
+  }
+  .site-footer, footer.site { background: #17201b; border-top-color: rgba(232,239,233,0.14); }
+  .eyebrow, .hub-optin-k, .grp li .meta .c { color: #7fc8a0; }
+  mark.hit, mark.sync.lit, .flip-face mark.sync.lit { background: #e0b45a; color: #0f1512; }
+  mark.sync, .flip-face mark.sync { background: #2a2416; color: #e8efe9; }
+  ::selection { background: #1d2822; color: #e8efe9; }
+  input, textarea { caret-color: #7fc8a0; }
+  :focus-visible { outline-color: #e0b45a; }
+  .skip-link, .skip { background: #e8efe9; color: #0f1512; }
+  .skip-link:focus, .skip:focus { color: #0f1512; }
+  th { background: #17201b; color: #b4c4b9; }
+  td, table { background: #1d2822; color: #e8efe9; }
+  .table-wrap { background: #1d2822; border-color: rgba(232,239,233,0.14); }
+  .plain p, .statute blockquote, .ans p.rule { color: #e8efe9; }
+  .tg .pick { background: #17201b; }
+  .tg .pick button { color: #e8efe9; }
+  .tg .pick button span { color: #b4c4b9; }
+  .timeline-labs li, .timeline-labs strong { color: #e8efe9; }
+  .timeline-bar { background: rgba(232,239,233,0.14); }
+  .timeline-fill { background: #7fc8a0; }
+  .steps li::before { background: #7fc8a0; color: #0f1512; }
+  .waitlist-form input[aria-invalid="true"] { background: #2a2416; border-color: #e0b45a; }
+}
+
+</style>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -1288,23 +1664,72 @@ details.usecase,
   </div>
 
   <main id="top" tabindex="-1">
-    <section class="hero hero--home">
+    <section class="hero hero--home" id="ask">
+      <svg class="topo" viewBox="0 0 720 600" aria-hidden="true"><path d="M412.5 300.0L412.7 309.0L408.4 317.3L401.9 324.3L394.4 330.6L385.6 335.5L375.4 337.9L364.9 337.4L355.4 335.4L346.1 334.1L335.6 333.8L323.9 332.0L314.1 326.7L309.3 318.1L309.7 308.5L312.5 300.0L314.9 292.3L317.1 284.7L321.0 277.3L327.5 271.1L335.6 266.2L344.5 261.8L354.5 257.8L365.8 255.8L377.0 258.0L385.6 264.5L390.9 272.6L395.0 279.7L400.6 285.5L407.5 291.9L412.5 300.0Z" fill="none" stroke="#C5922E" stroke-opacity="0.35" stroke-width="1.2"/><path d="M548.8 300.0L546.7 331.8L530.8 360.8L501.5 382.3L467.8 395.8L438.2 408.4L411.3 426.4L379.3 447.0L339.1 459.0L297.7 453.5L264.1 432.9L240.1 406.5L220.6 381.0L202.9 356.0L190.8 328.8L188.8 300.0L194.6 271.9L201.9 243.7L210.3 213.0L227.0 181.8L258.2 159.0L300.1 152.5L341.7 160.6L376.7 172.5L408.9 179.6L444.1 183.4L481.0 192.5L511.9 211.7L531.8 238.8L543.0 268.9L548.8 300.0Z" fill="none" stroke="#1B4332" stroke-opacity="0.14" stroke-width="1.2"/></svg>
       <div class="wrap">
         <span class="badge">Oklahoma first</span>
         <h1>Know what Oklahoma law says before you send that notice.</h1>
+        <form class="cmd" role="search" onsubmit="event.preventDefault();run(document.getElementById('q').value)">
+          <span style="color:var(--ink-2);display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <label class="sr" for="q">Describe your situation or enter a statute cite</label>
+          <input id="q" type="search" autocomplete="off" placeholder="unpaid rent or §115" value="">
+          <kbd>/</kbd>
+          <button class="btn go" type="submit" aria-label="Find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="t">Find</span></button>
+        </form>
+        <p class="hint">Plain English or exact cites, e.g. <span class="mono date-nowrap">41 O.S. §131</span>. Nothing you type leaves this page.</p>
+        <div class="chips" aria-label="Quick questions">
+          <button class="chip" type="button" data-q="tenant didn't pay">Tenant didn’t pay</button>
+          <button class="chip" type="button" data-q="security deposit">Security deposit</button>
+          <button class="chip" type="button" data-q="enter rental">Entry notice</button>
+          <button class="chip" type="button" data-q="eviction">Eviction</button>
+          <button class="chip cite" type="button" data-q="41 O.S. §128">41 O.S. §128</button>
+        </div>
+        <div aria-live="polite">
+          <article class="card ans" id="answer">
+            <div class="ans-top"><span class="ans-k" id="a-k">Ask</span><span class="pill green" id="a-v" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>last verified</span></span></div>
+            <h2 id="a-t" style="display:none"></h2>
+            <div class="big" style="display:none"><b id="a-big"></b><span id="a-small"></span></div>
+            <p class="rule" id="a-rule" style="display:none"></p>
+            <div class="cite" style="display:none"><span id="a-cite"></span><span class="v" id="a-date"></span></div>
+            <div class="acts" id="a-acts" style="display:none">
+              <button class="btn ghost" type="button" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy cite</span></button>
+              <span id="copy-live" class="sr" aria-live="polite"></span>
+              <a class="btn ghost" id="a-url" href="/oklahoma/">Full page</a>
+              <button class="btn ghost" type="button" id="a-calc" hidden>Calculate date</button>
+            </div>
+            <p class="nores" id="a-none">Ask in plain English, or tap a chip. Informational only, not legal advice.</p>
+          </article>
+        </div>
+        <div class="flip-wrap">
+          <button type="button" class="flip-toggle" id="flip-131" aria-pressed="false" aria-controls="flip-card">Show exact §131 statute</button>
+          <div class="flip-card" id="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-plain">
+                <p class="flip-k">Plain English · <span class="date-nowrap">41 O.S. §131(B)</span></p>
+                <p>If rent isn't paid <mark class="sync">within 5 days after the landlord's written demand</mark>, the landlord may terminate the rental agreement. The demand <mark class="sync">counts as a demand for possession</mark>, so no separate notice to quit is needed.</p>
+                <p class="muted" style="margin:0;font-size:0.82rem">last verified 2026-10-20 · Informational only, not legal advice</p>
+              </div>
+              <div class="flip-face flip-statute">
+                <p class="flip-k">Exact statute · <span class="date-nowrap">41 O.S. §131(B)</span></p>
+                <blockquote>“A landlord may terminate a rental agreement for failure to pay rent when due, if the tenant fails to pay the rent <mark class="sync">within five (5) days after written notice of landlord's demand for payment</mark>.”</blockquote>
+                <blockquote>“Demand for past due rent is <mark class="sync">deemed a demand for possession of the premises</mark> and no further notice to quit possession need be given by the landlord to the tenant for any purpose.”</blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
         <p class="lede">
           Plain-English next steps for late rent, deposits, entry, lease violations and evictions, with the statute cited and the date it was last checked. Informational only, not legal advice.
         </p>
-        <ul class="who" aria-label="Who this is for">
-          <li>Owners of 1–50 units</li>
-          <li>Self-managing landlords</li>
-          <li>Starting in Oklahoma</li>
-        </ul>
         <div class="btn-row">
           <a class="btn" href="/oklahoma/">Look up an Oklahoma rule</a>
           <a class="btn btn-outline" href="#waitlist">Join the waitlist</a>
         </div>
         <p class="hero-hub-link"><a href="https://oklandlordhub.com/">See the free OK Landlord Hub</a></p>
+        <ul class="who" aria-label="Who this is for">
+          <li>Owners of 1–50 units</li>
+          <li>Self-managing landlords</li>
+          <li>Starting in Oklahoma</li>
+        </ul>
         <p class="muted" style="margin-top:1rem;font-size:0.92rem">
           The waitlist is a short form on this page, or an email to us if you prefer. No account, no payment.
         </p>
@@ -1424,7 +1849,7 @@ details.usecase,
   <footer class="site-footer">
     <div class="wrap">
       <span>RentStatute · from 5 Dogs Properties · Not a law firm</span>
-      <span><a href="/oklahoma/">Oklahoma guide</a> · <a href="https://oklandlordhub.com/">OK Landlord Hub</a> · <a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a></span>
+      <span class="footer-links"><a href="/oklahoma/">Oklahoma guide</a><a href="https://oklandlordhub.com/">OK Landlord Hub</a><a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a></span>
     </div>
   </footer>
 <script>
@@ -1519,6 +1944,7 @@ details.usecase,
   });
 })();
 </script>
+<script src="/oklahoma-hub.js" defer></script>
 <script src="/site.js" defer></script>
 </body>
 </html>

@@ -209,6 +209,19 @@ details.usecase,
   display: none;
 }
 
+#how,
+#states,
+#faq,
+#waitlist,
+#calculator,
+#statute,
+#index,
+#glossary,
+#sources {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
 .hero-hub-link {
   margin: 0.85rem 0 0;
 }

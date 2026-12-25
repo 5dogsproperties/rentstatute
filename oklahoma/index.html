@@ -853,9 +853,23 @@ details.usecase,
 #statute,
 #index,
 #glossary,
-#sources {
+#sources,
+#print-checklist,
+footer.site {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 720px;
+}
+#calculator { contain-intrinsic-size: auto 980px; }
+#statute { contain-intrinsic-size: auto 860px; }
+#index { contain-intrinsic-size: auto 1600px; }
+#glossary { contain-intrinsic-size: auto 720px; }
+#sources { contain-intrinsic-size: auto 420px; }
+#print-checklist { contain-intrinsic-size: auto 240px; }
+footer.site { contain-intrinsic-size: auto 180px; }
+#how, #states, #faq, #waitlist { contain-intrinsic-size: auto 600px; }
+@media print {
+  #calculator, #statute, #index, #glossary, #sources, #print-checklist, footer.site {
+    content-visibility: visible;
+  }
 }
 
 .hero-hub-link {

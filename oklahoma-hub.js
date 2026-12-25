@@ -124,6 +124,24 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("
 })();
 function todayUtc(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
 function remainDays(d){return Math.round((d.getTime()-todayUtc())/86400000)}
+function renderRemain(left){
+ var n=$("c-remain-n"),l=$("c-remain-l");
+ if(!n||!l)return;
+ if(left>0){n.hidden=false;n.textContent=String(left);l.textContent=left===1?"day remaining":"days remaining"}
+ else if(left===0){n.hidden=true;n.textContent="";l.textContent="Due today"}
+ else{n.hidden=false;n.textContent=String(-left);l.textContent=left===-1?"day ago":"days ago"}
+}
+function renderCite(el,cite){
+ if(!el)return;
+ el.textContent="";
+ var m=String(cite||"").match(/^(.*?)(\d{4}-\d{2}-\d{2})$/);
+ if(!m){el.textContent=cite||"";return}
+ el.appendChild(document.createTextNode(m[1]));
+ var s=document.createElement("span");
+ s.className="date-nowrap";
+ s.textContent=m[2];
+ el.appendChild(s);
+}
 function reducedMotion(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 function renderTimeline(points,start,end){
  var labs=$("c-tl-labs"); if(!labs)return;
@@ -190,8 +208,8 @@ function calc(){
   startDate=v;rule="Lease violation · §132 — 10 days to remedy · ≥15 days to end";
   points=[{label:"Trigger / start",date:fmt(v)+" received",when:v},{label:"10-day remedy deadline",date:fmt(cure),when:cure},{label:"Statutory deadline",date:fmt(term),when:term}];
   steps=["Written noncompliance notice received: "+fmt(v),sub,extra.replace(/<[^>]+>/g,""),note]}
- $("c-k").textContent=k;$("c-date").textContent=dt;$("c-sub").textContent=sub;$("c-l1").textContent=l1;$("c-l2").textContent=l2;$("c-cite").textContent=cite;$("c-note").textContent=note;
- var left=remainDays(evDate);$("c-remain-n").textContent=String(left);$("c-remain-l").textContent=left===1||left===-1?"day remaining":"days remaining";
+ $("c-k").textContent=k;$("c-date").textContent=dt;$("c-sub").textContent=sub;$("c-l1").textContent=l1;$("c-l2").textContent=l2;renderCite($("c-cite"),cite);$("c-note").textContent=note;
+ renderRemain(remainDays(evDate));
  var ex=$("c-extra");if(extra){ex.hidden=false;ex.innerHTML=extra}else{ex.hidden=true;ex.innerHTML=""}
  lastCalc={title:evTitle,date:evDate,dt:dt,sub:sub,cite:cite,rule:rule,start:startDate,points:points,summary:evTitle+" — "+dt+". "+sub+" ("+cite+", via RentStatute — informational, not legal advice.)"};
  lastCalc.steps=steps;lastCalc.rule=rule;lastCalc.startLabel=fmt(startDate);lastCalc.deadlineLabel=k+": "+dt;

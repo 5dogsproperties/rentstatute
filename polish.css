@@ -96,6 +96,8 @@ details.usecase,
   font-variant-numeric: tabular-nums;
   min-height: 44px;
 }
+.date-nowrap { white-space: nowrap; }
+.calc-remain b[hidden] { display: none; }
 .calc-remain {
   display: inline-flex;
   align-items: baseline;

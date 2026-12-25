@@ -92,7 +92,8 @@ input, select, textarea { font-size: 16px; }
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips .chip{font-size:13px;padding:8px 11px}
 .chip{font:500 14px/1 var(--sans,Inter,sans-serif);padding:9px 13px;border-radius:999px;border:1px solid var(--line-2,#D3CBBB);background:var(--card,#fff);color:var(--ink,#141C18);cursor:pointer;white-space:nowrap}
-.btn.ghost{background:var(--card,#fff);color:var(--green,#1B4332);border:1px solid var(--line-2,#D3CBBB)}
+.btn.ghost,.btn.ghost:hover{background:var(--card,#fff);color:var(--green,#1B4332)!important;border:1px solid var(--line-2,#D3CBBB)}
+html.menu-open,body.menu-open{overflow:hidden}
 .ans{padding:18px 16px 16px;position:relative;min-height:220px}
 .ans-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ans-k{font:500 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#45524B)}

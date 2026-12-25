@@ -4,7 +4,6 @@
 <style id="rs-critical">
 @font-face{font-family:"Fraunces Fallback";font-style:italic;font-weight:500 700;src:local("Liberation Serif Italic"),local("Times New Roman Italic"),local("Times New Roman"),local("Georgia");size-adjust:113.7%;ascent-override:97.8%;descent-override:25.5%;line-gap-override:0%}
 @font-face{font-family:"Fraunces Fallback";font-style:normal;font-weight:500 700;src:local("Liberation Serif"),local("Times New Roman"),local("Georgia");size-adjust:112%;ascent-override:97.8%;descent-override:25.5%;line-gap-override:0%}
-@font-face{font-family:"Fraunces";font-style:italic;font-weight:500 700;font-display:optional;src:url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2")}
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:500 700;font-display:optional;src:url("/assets/fonts/fraunces-latin.woff2") format("woff2")}
 :root{--paper:#FAF8F4;--paper-2:#F3EFE6;--card:#fff;--line:#E2DCD0;--ink:#141C18;--ink-2:#45524B;--green:#1B4332;--green-d:#133124;--gold:#C5922E;--serif:"Fraunces","Fraunces Fallback",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:ui-monospace,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.6 var(--sans)}
@@ -31,7 +30,6 @@ h1 em{font-style:italic;font-weight:500;color:var(--green);line-height:1.04;font
 .ans .big{display:flex;align-items:baseline;gap:12px;margin:10px 0 4px;padding:10px 12px;background:#E8F0EA;border-radius:12px}
 .ans .big b{font:600 30px/1 var(--serif);color:var(--green-d)}
 </style>
-<link rel="preload" href="/assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 
@@ -1067,14 +1065,8 @@ footer.site { contain-intrinsic-size: auto 180px; }
   descent-override: 25.5%;
   line-gap-override: 0%;
 }
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 500 700;
-  font-display: optional;
-  src: url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2");
-}
 h1 em {
+  font-family: "Fraunces Fallback", Georgia, serif;
   font-style: italic;
   line-height: 1.04;
   font-synthesis: none;
@@ -1086,7 +1078,7 @@ h1 em {
   font-display: optional;
   src: url("/assets/fonts/fraunces-latin.woff2") format("woff2");
 }
-h1, h2, h3, .brand b, h1 em {
+h1, h2, h3, .brand b {
   font-family: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
 }
 .eyebrow { gap: 8px 10px; }
@@ -1138,7 +1130,8 @@ input, select, textarea { font-size: 16px; }
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips .chip{font-size:13px;padding:8px 11px}
 .chip{font:500 14px/1 var(--sans,Inter,sans-serif);padding:9px 13px;border-radius:999px;border:1px solid var(--line-2,#D3CBBB);background:var(--card,#fff);color:var(--ink,#141C18);cursor:pointer;white-space:nowrap}
-.btn.ghost{background:var(--card,#fff);color:var(--green,#1B4332);border:1px solid var(--line-2,#D3CBBB)}
+.btn.ghost,.btn.ghost:hover{background:var(--card,#fff);color:var(--green,#1B4332)!important;border:1px solid var(--line-2,#D3CBBB)}
+html.menu-open,body.menu-open{overflow:hidden}
 .ans{padding:18px 16px 16px;position:relative;min-height:220px}
 .ans-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ans-k{font:500 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#45524B)}
@@ -1594,5 +1587,18 @@ input, select, textarea { font-size: 16px; }
 </div>
 </main>
 <footer class="site"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>RentStatute · from 5 Dogs Properties · Not a law firm · Informational, not legal advice</span><span class="footer-links"><a href="https://rentstatute.com/oklahoma/">Oklahoma guide</a><a href="https://oklandlordhub.com/">OK Landlord Hub</a><a href="mailto:5dogsproperties@gmail.com">5dogsproperties@gmail.com</a></span></div></footer>
+<script>
+window.addEventListener("load",function(){
+  function applyItalic(){
+    if(document.getElementById("rs-italic"))return;
+    var s=document.createElement("style");
+    s.id="rs-italic";
+    s.textContent='@font-face{font-family:"Fraunces";font-style:italic;font-weight:500 700;font-display:optional;src:url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2")}h1 em{font-family:"Fraunces","Fraunces Fallback",Georgia,serif}';
+    document.head.appendChild(s);
+  }
+  if(window.requestIdleCallback)requestIdleCallback(applyItalic,{timeout:1200});
+  else setTimeout(applyItalic,1);
+});
+</script>
 <script src="/oklahoma-hub.js" defer></script><script src="/site.js" defer></script>
 </body></html>

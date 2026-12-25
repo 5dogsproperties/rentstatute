@@ -93,7 +93,7 @@ input, select, textarea { font-size: 16px; }
 .chips .chip{font-size:13px;padding:8px 11px}
 .chip{font:500 14px/1 var(--sans,Inter,sans-serif);padding:9px 13px;border-radius:999px;border:1px solid var(--line-2,#D3CBBB);background:var(--card,#fff);color:var(--ink,#141C18);cursor:pointer;white-space:nowrap}
 .btn.ghost,.btn.ghost:hover{background:var(--card,#fff);color:var(--green,#1B4332)!important;border:1px solid var(--line-2,#D3CBBB)}
-html.menu-open .mast,html.menu-open .jump{z-index:80}
+html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;width:100%;z-index:80}html.menu-open .jump{position:fixed;top:var(--jump-lock-top,0px);left:0;right:0;width:100%;z-index:70}
 .ans{padding:18px 16px 16px;position:relative;min-height:220px}
 .ans-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ans-k{font:500 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#45524B)}

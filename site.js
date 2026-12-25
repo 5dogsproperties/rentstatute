@@ -45,11 +45,25 @@
   var menuLocked = false;
   var menuSavedY = 0;
   var menuHash = "";
-  function pinBar(el) {
+  var pendingLock = null;
+  var menuPrevMargin = "";
+  function jumpVisible(jump) {
+    return jump && getComputedStyle(jump).display !== "none";
+  }
+  function measureLock() {
+    var mast = document.querySelector(".mast");
+    var jump = document.querySelector(".jump");
+    pendingLock = {
+      mastTop: mast ? Math.max(0, mast.getBoundingClientRect().top) : 0,
+      mastH: mast ? mast.getBoundingClientRect().height : 0,
+      jumpTop: jumpVisible(jump) ? Math.max(0, jump.getBoundingClientRect().top, mast ? mast.getBoundingClientRect().bottom : 0) : 0,
+      jumpH: jumpVisible(jump) ? jump.getBoundingClientRect().height : 0
+    };
+  }
+  function pinBar(el, top) {
     if (!el || getComputedStyle(el).display === "none") return;
-    el.dataset.menuTop = String(Math.max(0, el.getBoundingClientRect().top));
     el.style.position = "fixed";
-    el.style.top = el.dataset.menuTop + "px";
+    el.style.top = top + "px";
     el.style.left = "0";
     el.style.right = "0";
     el.style.width = "100%";
@@ -61,19 +75,31 @@
     el.style.left = "";
     el.style.right = "";
     el.style.width = "";
-    delete el.dataset.menuTop;
   }
   function lockMenuScroll() {
     if (menuLocked) return;
     menuSavedY = window.scrollY || window.pageYOffset || 0;
-    pinBar(document.querySelector(".mast"));
-    pinBar(document.querySelector(".jump"));
+    if (!pendingLock) measureLock();
+    var lock = pendingLock;
+    pendingLock = null;
+    var root = document.documentElement;
+    root.style.setProperty("--mast-lock-top", lock.mastTop + "px");
+    root.style.setProperty("--mast-lock-h", lock.mastH + "px");
+    root.style.setProperty("--jump-lock-top", lock.jumpTop + "px");
+    root.style.setProperty("--jump-lock-h", lock.jumpH + "px");
+    pinBar(document.querySelector(".mast"), lock.mastTop);
+    pinBar(document.querySelector(".jump"), lock.jumpTop);
+    var main = document.querySelector("main");
+    if (main) {
+      menuPrevMargin = main.style.marginTop;
+      main.style.marginTop = (lock.mastH + lock.jumpH) + "px";
+    }
     document.body.style.position = "fixed";
     document.body.style.top = -menuSavedY + "px";
     document.body.style.left = "0";
     document.body.style.right = "0";
     document.body.style.width = "100%";
-    document.documentElement.classList.add("menu-open");
+    root.classList.add("menu-open");
     document.body.classList.add("menu-open");
     menuLocked = true;
   }
@@ -83,12 +109,19 @@
     menuHash = "";
     unpinBar(document.querySelector(".mast"));
     unpinBar(document.querySelector(".jump"));
+    var main = document.querySelector("main");
+    if (main) main.style.marginTop = menuPrevMargin;
+    var root = document.documentElement;
+    root.style.removeProperty("--mast-lock-top");
+    root.style.removeProperty("--mast-lock-h");
+    root.style.removeProperty("--jump-lock-top");
+    root.style.removeProperty("--jump-lock-h");
     document.body.style.position = "";
     document.body.style.top = "";
     document.body.style.left = "";
     document.body.style.right = "";
     document.body.style.width = "";
-    document.documentElement.classList.remove("menu-open");
+    root.classList.remove("menu-open");
     document.body.classList.remove("menu-open");
     menuLocked = false;
     var root = document.documentElement;
@@ -119,6 +152,16 @@
   mobileMenus().forEach(function (menu) {
     menu.addEventListener("toggle", syncMenuLock);
   });
+  document.addEventListener("pointerdown", function (e) {
+    if (menuLocked) return;
+    var t = e.target;
+    if (t.closest && (t.closest("details.mob-menu summary") || t.closest("details#jumpd summary") || t.closest('button[aria-label="Menu"]'))) measureLock();
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (menuLocked || (e.key !== "Enter" && e.key !== " ")) return;
+    var t = e.target;
+    if (t.closest && (t.closest("details.mob-menu summary") || t.closest("details#jumpd summary"))) measureLock();
+  }, true);
   window.addEventListener("resize", closeMobileMenus);
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a");

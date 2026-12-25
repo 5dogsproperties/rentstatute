@@ -54,6 +54,7 @@ function find(q){
   for(var k2=0;k2<keys.length;k2++){var base=keys[k2].replace(/\(.*\)/,"").replace(/[a-z]$/,"");for(var j=0;j<D.topics.length;j++){if(D.topics[j].cites.indexOf(base)>-1)return D.topics[j]}}
  }
  var syn=synonymTopic(n);if(syn)return syn;
+ if(petHint(n)){var animal=topicById("animals");if(animal)return animal}
  var best=null,score=0,confident=false;
  D.topics.forEach(function(t){var r=scoreTopic(t,n);if(r.s>score){score=r.s;best=t;confident=!!r.phrase}});
  return confident&&score>=4?best:null}
@@ -92,6 +93,7 @@ var shownOnce=false;
 function showIdle(){
  var card=$("answer");if(!card)return;
  current=null;
+ card.classList.add("is-idle");
  ["a-t","a-rule"].forEach(function(id){if($(id))$(id).style.display="none"});
  if(card.querySelector(".big"))card.querySelector(".big").style.display="none";
  if(card.querySelector(".cite"))card.querySelector(".cite").style.display="none";
@@ -102,6 +104,7 @@ function showIdle(){
 }
 function show(t){
  var card=$("answer");if(!card)return;
+ card.classList.remove("is-idle");
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduced&&shownOnce&&t){card.classList.remove("is-swap");requestAnimationFrame(function(){card.classList.add("is-swap")})}
  shownOnce=true;current=t;

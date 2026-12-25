@@ -5,6 +5,24 @@
     var t = (a.textContent || "").replace(/\s+/g, " ").trim();
     if (t.length <= 42 && /^(?:\d+\s+O\.S\.|§\s*\d|\d+\s+U\.S\.C\.|\d+\s+CFR\b)/.test(t)) a.classList.add("cite-link");
   });
+  var tocLinks = document.querySelectorAll(".toc a[href^='#']");
+  if (tocLinks.length) {
+    var markToc = function () {
+      var y = window.scrollY + 120;
+      var current = tocLinks[0];
+      tocLinks.forEach(function (a) {
+        var id = a.getAttribute("href").slice(1);
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) current = a;
+      });
+      tocLinks.forEach(function (a) {
+        if (a === current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    window.addEventListener("scroll", markToc, { passive: true });
+    markToc();
+  }
   document.querySelectorAll(".badge-date").forEach(function (el) {
     var prev = el.previousSibling;
     if (prev && prev.nodeType === 3) prev.textContent = prev.textContent.replace(/\s+$/, "\u00a0");

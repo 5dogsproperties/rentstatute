@@ -1274,6 +1274,46 @@ details.usecase,
 /* Mobile award: picker, tabs, hero, flip card, dark mode, CLS. */
 
 :root { color-scheme: light dark; }
+@font-face {
+  font-family: "Fraunces Fallback";
+  font-style: italic;
+  font-weight: 500 700;
+  src: local("Liberation Serif Italic"), local("Times New Roman Italic"), local("Times New Roman"), local("Georgia");
+  size-adjust: 113.7%;
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces Fallback";
+  font-style: normal;
+  font-weight: 500 700;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Georgia");
+  size-adjust: 112%;
+  ascent-override: 97.8%;
+  descent-override: 25.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url("/assets/fonts/fraunces-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: optional;
+  src: url("/assets/fonts/fraunces-latin.woff2") format("woff2");
+}
+h1, h2, h3, .brand b, h1 em {
+  font-family: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
+}
+#ask h1 { min-height: 3.15em; }
+.eyebrow { gap: 8px 10px; }
+.eyebrow .date-nowrap { display: inline-block; }
 
 #st-pick button,
 #st-pick a {
@@ -1457,6 +1497,13 @@ input, select, textarea { font-size: 16px; }
   .hero--home .lede { font-size: .95rem; line-height: 1.38; margin-bottom: .4rem; }
 }
 @media (max-width: 360px) {
+  .hero--home { padding: .22rem 0 .35rem; }
+  .hero--home h1 { margin-bottom: .16rem; }
+  .hero--home .badge { margin-bottom: .18rem; }
+  .hero--home .cmd { margin-top: .18rem; }
+  .hero--home .hint { margin-top: .28rem; font-size: 12.5px; }
+  .hero--home .chips { margin-top: .32rem; gap: 5px; }
+  .hero--home .ans { margin-top: .38rem; min-height: 0; padding: 12px 12px 10px; }
   .hero--home .wrap { display: flex; flex-direction: column; }
   .hero--home .badge { order: 1; }
   .hero--home h1 { order: 2; }
@@ -1605,7 +1652,7 @@ input, select, textarea { font-size: 16px; }
         <form class="cmd" role="search" onsubmit="event.preventDefault();run(document.getElementById('q').value)">
           <span style="color:var(--ink-2);display:flex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
           <label class="sr" for="q">Describe your situation or enter a statute cite</label>
-          <input id="q" type="search" autocomplete="off" placeholder="Try “tenant didn’t pay” or “41 O.S. §115”" value="">
+          <input id="q" type="search" autocomplete="off" placeholder="unpaid rent or §115" value="">
           <kbd>/</kbd>
           <button class="btn go" type="submit" aria-label="Find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="t">Find</span></button>
         </form>

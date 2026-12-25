@@ -37,6 +37,15 @@ function scoreTopic(t,n){
  if(norm(t.t).indexOf(n)>-1){s+=4;phrase=1}
  return {s:s,phrase:phrase};
 }
+function topicById(id){for(var i=0;i<D.topics.length;i++){if(D.topics[i].id===id)return D.topics[i]}return null}
+function synonymTopic(n){
+ var rent=["won't pay","wont pay","will not pay","not paying","didn't pay","didnt pay","stopped paying","unpaid"];
+ var left=["moved out","left stuff","left behind","left belongings","left property","abandoned"];
+ var i;
+ for(i=0;i<rent.length;i++){if(n.indexOf(rent[i])>-1)return topicById("rent")}
+ for(i=0;i<left.length;i++){if(n.indexOf(left[i])>-1)return topicById("abandoned")}
+ return null;
+}
 function find(q){
  var n=norm(q);if(!n)return null;
  var keys=citeKey(q);
@@ -44,6 +53,7 @@ function find(q){
   for(var k=0;k<keys.length;k++){var key=keys[k];for(var i=0;i<D.topics.length;i++){if(D.topics[i].cites.indexOf(key)>-1)return D.topics[i]}}
   for(var k2=0;k2<keys.length;k2++){var base=keys[k2].replace(/\(.*\)/,"").replace(/[a-z]$/,"");for(var j=0;j<D.topics.length;j++){if(D.topics[j].cites.indexOf(base)>-1)return D.topics[j]}}
  }
+ var syn=synonymTopic(n);if(syn)return syn;
  var best=null,score=0,confident=false;
  D.topics.forEach(function(t){var r=scoreTopic(t,n);if(r.s>score){score=r.s;best=t;confident=!!r.phrase}});
  return confident&&score>=4?best:null}
@@ -62,7 +72,7 @@ function renderClosest(q){
  var box=$("a-none");if(!box)return;
  var near=closestTopics(q);
  box.textContent="";
- box.appendChild(document.createTextNode("No match yet. No exact match yet. Closest topics:"));
+ box.appendChild(document.createTextNode("No exact match yet. Closest topics:"));
  var list=document.createElement("span");list.className="near-links";
  near.forEach(function(t){
   var a=document.createElement("a");
@@ -99,7 +109,7 @@ function show(t){
  if($("a-acts"))$("a-acts").style.display=t?"":"none";
  if($("a-v"))$("a-v").style.display=t?"":"none";
  if($("a-none"))$("a-none").classList.toggle("empty",!!t);
- if(!t){$("a-k").textContent="No match yet";renderClosest(qi&&qi.value);return}
+ if(!t){$("a-k").textContent="No exact match yet";renderClosest(qi&&qi.value);return}
  $("a-k").textContent="Answer · "+t.cite.split(" · ")[0];$("a-t").textContent=t.t;$("a-big").textContent=t.big;$("a-small").textContent=t.small;linkTerms($("a-rule"),t.rule);
  $("a-cite").textContent=t.cite;$("a-date").textContent=t.vl+" "+t.v;$("a-v").querySelector("span").textContent=t.vl+" "+t.v;$("a-url").href=t.url;
  highlightHits(qi.value);

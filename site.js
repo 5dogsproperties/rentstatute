@@ -78,12 +78,11 @@
       started = true;
       loadAnalytics();
     }
-    ["pointerdown", "keydown", "scroll"].forEach(function (ev) {
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
       window.addEventListener(ev, go, { once: true, passive: true });
     });
     afterLoad(function () {
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3500 });
-      else setTimeout(go, 3500);
+      setTimeout(go, 6000);
     });
   }
   scheduleAnalytics();
@@ -107,6 +106,12 @@
     s.async = true;
     s.src = "https://web3forms.com/client/script.js";
     document.body.appendChild(s);
+    if (!document.querySelector('script[src*="js.hcaptcha.com"]')) {
+      var h = document.createElement("script");
+      h.async = true;
+      h.src = "https://js.hcaptcha.com/1/api.js";
+      document.body.appendChild(h);
+    }
   }
   window.rsLoadCaptcha = loadCaptcha;
 
@@ -127,7 +132,7 @@
           break;
         }
       }
-    }, { rootMargin: "120px" });
+    }, { rootMargin: "200px" });
     io.observe(form);
   });
 

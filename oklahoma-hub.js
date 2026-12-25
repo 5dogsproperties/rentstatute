@@ -57,8 +57,10 @@ function find(q){
  var best=null,score=0,confident=false;
  D.topics.forEach(function(t){var r=scoreTopic(t,n);if(r.s>score){score=r.s;best=t;confident=!!r.phrase}});
  return confident&&score>=4?best:null}
+function petHint(n){return /\b(pets?|dogs?|cats?|animals?)\b/.test(n)}
 function closestTopics(q){
  var n=norm(q),ranked=[],seen={},out=[],i;
+ if(petHint(n)){var animal=topicById("animals");if(animal){seen.animals=1;out.push(animal)}}
  D.topics.forEach(function(t){ranked.push({t:t,s:scoreTopic(t,n).s})});
  ranked.sort(function(a,b){return b.s-a.s});
  for(i=0;i<ranked.length&&out.length<3;i++){if(ranked[i].s>0&&!seen[ranked[i].t.id]){seen[ranked[i].t.id]=1;out.push(ranked[i].t)}}
@@ -77,7 +79,7 @@ function renderClosest(q){
  near.forEach(function(t){
   var a=document.createElement("a");
   a.href=t.url.replace("https://rentstatute.com","");
-  a.textContent=t.id==="deposit"?"Security deposits":(t.id==="rent"?"Late rent":(t.id==="entry"?"Entry notice":t.t));
+  a.textContent=t.id==="deposit"?"Security deposits":(t.id==="rent"?"Late rent":(t.id==="entry"?"Entry notice":(t.id==="animals"?"Assistance animals":t.t)));
   list.appendChild(a);
  });
  box.appendChild(list);

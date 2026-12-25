@@ -56,7 +56,14 @@ function find(q){
  var syn=synonymTopic(n);if(syn)return syn;
  var best=null,score=0,confident=false;
  D.topics.forEach(function(t){var r=scoreTopic(t,n);if(r.s>score){score=r.s;best=t;confident=!!r.phrase}});
- return confident&&score>=4?best:null}
+ var assist=/\b(service\s+(?:dog|animal)s?|assistance\s+animals?|emotional\s+support|esas?|support\s+animals?)\b/i.test(n);
+ if(confident&&score>=4){
+  if(assist){var scoredAnimal=topicById("animals");if(scoredAnimal)return scoredAnimal}
+  return best
+ }
+ if(assist){var animal=topicById("animals");if(animal)return animal}
+ if(petHint(n)&&!/\b(deposits?|fees?|rents?|no\s+pets?|allowed|policy|ban|prohibit\w*|restrict\w*)\b/i.test(n)){var petAnimal=topicById("animals");if(petAnimal)return petAnimal}
+ return null}
 function petHint(n){return /\b(pets?|dogs?|cats?|animals?)\b/.test(n)}
 function closestTopics(q){
  var n=norm(q),ranked=[],seen={},out=[],i;
@@ -92,6 +99,7 @@ var shownOnce=false;
 function showIdle(){
  var card=$("answer");if(!card)return;
  current=null;
+ card.classList.add("is-idle");
  ["a-t","a-rule"].forEach(function(id){if($(id))$(id).style.display="none"});
  if(card.querySelector(".big"))card.querySelector(".big").style.display="none";
  if(card.querySelector(".cite"))card.querySelector(".cite").style.display="none";
@@ -102,6 +110,7 @@ function showIdle(){
 }
 function show(t){
  var card=$("answer");if(!card)return;
+ card.classList.remove("is-idle");
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduced&&shownOnce&&t){card.classList.remove("is-swap");requestAnimationFrame(function(){card.classList.add("is-swap")})}
  shownOnce=true;current=t;

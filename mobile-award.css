@@ -352,3 +352,51 @@ html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;
   .steps li::before { background: #7fc8a0; color: #0f1512; }
   .waitlist-form input[aria-invalid="true"] { background: #2a2416; border-color: #e0b45a; }
 }
+
+/* Topic-page standalone cite, list, chip, and jump controls: 44px hit targets.
+   Sentence links inside paragraphs stay inline. */
+cite a,
+li > a:only-child,
+p > a:only-child,
+td > a,
+.chip,
+.toc a,
+.toc-m li a,
+.toc-m summary,
+.jump summary,
+.jump nav a,
+.mob-menu-panel a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+cite a,
+td > a {
+  padding: 0 0.4rem;
+  margin: 0.15rem 0.15rem 0.15rem 0;
+  border-radius: 8px;
+}
+li > a:only-child,
+p > a:only-child {
+  padding: 0.35rem 0;
+}
+.toc a,
+.toc-m li a,
+.jump nav a,
+.mob-menu-panel a {
+  display: flex;
+  width: 100%;
+}
+li:has(> cite),
+li:has(cite a) {
+  padding-block: 0.55rem;
+}
+.usecase-body {
+  padding-bottom: 1.35rem;
+}
+td:has(> a) {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}

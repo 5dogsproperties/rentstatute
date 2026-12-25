@@ -874,7 +874,11 @@ mark.hit {
   <meta property="og:title" content="Oklahoma Landlord Law in Plain English | RentStatute">
   <meta property="og:description" content="Oklahoma landlord question? Get plain-English next steps with the statute cited and a last-checked date. Informational only, not legal advice.">
   <meta property="og:url" content="https://rentstatute.com/">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://rentstatute.com/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://rentstatute.com/assets/og/home.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RentStatute", "url": "https://rentstatute.com/", "description": "RentStatute turns your state's landlord-tenant law into plain-English next steps, with statute citations and draft checklists. For small landlords. Starting with Oklahoma.", "publisher": {"@type": "Organization", "name": "5 Dogs Properties", "email": "5dogsproperties@gmail.com"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this legal advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute is informational only. It explains what statutes say and suggests practical steps. It doesn't apply the law to your specific situation, predict outcomes, or replace an attorney. For contested evictions, fair housing questions, or anything high-stakes, talk to a licensed attorney in your state."}}, {"@type": "Question", "name": "Is RentStatute a law firm?", "acceptedAnswer": {"@type": "Answer", "text": "No. RentStatute isn't a law firm, doesn't represent anyone, and using it doesn't create an attorney-client relationship."}}, {"@type": "Question", "name": "Can I send the draft notices as-is?", "acceptedAnswer": {"@type": "Answer", "text": "Treat every template as a draft to review. Check the facts, dates, amounts and service method, and have an attorney review it if you're unsure. Laws change, and your lease and local rules matter too."}}, {"@type": "Question", "name": "How current is the information?", "acceptedAnswer": {"@type": "Answer", "text": "Each answer shows the statute section and the date we last checked it against official sources. Always confirm the current version before acting. Legislatures amend these laws."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Small, mostly self-managing landlords (roughly 1\u201350 units) who want to get the process right without calling a lawyer for every routine question."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Waitlist members will hear about it first, and joining doesn't commit you to anything."}}, {"@type": "Question", "name": "Does it help with lockouts or shutting off utilities?", "acceptedAnswer": {"@type": "Answer", "text": "No. Self-help evictions are illegal in many states, including Oklahoma (41 O.S. \u00a7123). RentStatute points you to the lawful court process instead."}}, {"@type": "Question", "name": "What happens to my waitlist email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it only to contact you about RentStatute. We don't sell it. If you use the form, Web3Forms receives the submission so it can email it to us, stores it on Amazon Web Services, and keeps it for up to three years. Its spam filters may send your email address and IP address to CleanTalk and Akismet, and the form uses hCaptcha to check for bots. See Web3Forms' privacy policy at https://web3forms.com/privacy and hCaptcha's at https://www.hcaptcha.com/privacy."}}]}</script>
 <style id="rs-polish">
@@ -1403,7 +1407,11 @@ html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;
 .hero--home .lede { margin-bottom: .7rem; }
 .hero--home .cmd { margin-top: .35rem; }
 .hero--home .chips { margin-top: .55rem; }
-.hero--home .ans { margin-top: .75rem; padding: 16px 16px 14px; }
+.hero--home .ans { margin-top: .75rem; padding: 16px 16px 14px; min-height: 0; }
+.hero--home .ans.is-idle { min-height: 0; }
+@media (min-width: 761px) {
+  .hero--home .ans.is-idle { display: none !important; }
+}
 .hero--home .ans h2 { font-size: 1.2rem; margin-top: 8px; }
 .hero--home .ans .big { margin: 10px 0 4px; padding: 10px 12px; }
 .hero--home .ans .big b { font-size: 1.7rem; }
@@ -1498,6 +1506,7 @@ html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;
 .date-nowrap { white-space: nowrap; }
 
 @media (max-width: 760px) {
+  .hero--home .ans { margin-top: .38rem; min-height: 0; padding: 12px 12px 10px; }
   .hero--home { padding: .4rem 0 .55rem; }
   .hero--home h1 { margin-bottom: .28rem; }
   .hero--home .badge { margin-bottom: .28rem; }
@@ -1685,7 +1694,7 @@ html.menu-open .mast{position:fixed;top:var(--mast-lock-top,0px);left:0;right:0;
           <button class="chip cite" type="button" data-q="41 O.S. §128">41 O.S. §128</button>
         </div>
         <div aria-live="polite">
-          <article class="card ans" id="answer">
+          <article class="card ans is-idle" id="answer">
             <div class="ans-top"><span class="ans-k" id="a-k">Ask</span><span class="pill green" id="a-v" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>last verified</span></span></div>
             <h2 id="a-t" style="display:none"></h2>
             <div class="big" style="display:none"><b id="a-big"></b><span id="a-small"></span></div>

@@ -47,13 +47,14 @@
     }
   });
 
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-ZR6F1B2NFM");
+
   function loadAnalytics() {
     if (window.__rsAnalytics) return;
     window.__rsAnalytics = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", "G-ZR6F1B2NFM");
     var g = document.createElement("script");
     g.async = true;
     g.src = "https://www.googletagmanager.com/gtag/js?id=G-ZR6F1B2NFM";
@@ -70,10 +71,31 @@
     else window.addEventListener("load", fn);
   }
 
-  afterLoad(function () {
-    if (window.requestIdleCallback) requestIdleCallback(loadAnalytics, { timeout: 2000 });
-    else setTimeout(loadAnalytics, 1);
+  function scheduleAnalytics() {
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      loadAnalytics();
+    }
+    ["pointerdown", "keydown", "scroll"].forEach(function (ev) {
+      window.addEventListener(ev, go, { once: true, passive: true });
+    });
+    afterLoad(function () {
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3500 });
+      else setTimeout(go, 3500);
+    });
+  }
+  scheduleAnalytics();
+
+  document.addEventListener("pointerdown", function (e) {
+    var m = document.querySelector("details.mob-menu");
+    if (m && m.open && !m.contains(e.target)) m.open = false;
   });
+  addEventListener("scroll", function () {
+    var m = document.querySelector("details.mob-menu");
+    if (m && m.open) m.open = false;
+  }, { passive: true });
 
   var captchaStarted = false;
   function loadCaptcha() {

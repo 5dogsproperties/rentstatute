@@ -27,6 +27,16 @@ function linkTerms(el,text){
   rest=rest.slice(bestIdx+best[0].length);
  }
 }
+var GENERIC={tenant:1,tenants:1,landlord:1,landlords:1,rent:1,rental:1,lease:1,notice:1,days:1,unit:1,property:1,much:1,what:1,when:1,can:1,how:1,has:1,have:1,does:1,with:1,from:1,that:1,this:1,about:1,your:1,their:1};
+function scoreTopic(t,n){
+ var s=0,phrase=0;
+ t.kw.forEach(function(w){
+  if(n.indexOf(w)>-1){s+=w.length+5;phrase=1}
+  else{w.split(" ").forEach(function(p){if(p.length>3&&!GENERIC[p]&&new RegExp("\\b"+p+"\\b").test(n))s+=p.length})}
+ });
+ if(norm(t.t).indexOf(n)>-1){s+=4;phrase=1}
+ return {s:s,phrase:phrase};
+}
 function find(q){
  var n=norm(q);if(!n)return null;
  var keys=citeKey(q);
@@ -34,31 +44,73 @@ function find(q){
   for(var k=0;k<keys.length;k++){var key=keys[k];for(var i=0;i<D.topics.length;i++){if(D.topics[i].cites.indexOf(key)>-1)return D.topics[i]}}
   for(var k2=0;k2<keys.length;k2++){var base=keys[k2].replace(/\(.*\)/,"").replace(/[a-z]$/,"");for(var j=0;j<D.topics.length;j++){if(D.topics[j].cites.indexOf(base)>-1)return D.topics[j]}}
  }
- var best=null,score=0;
- D.topics.forEach(function(t){var s=0;t.kw.forEach(function(w){if(n.indexOf(w)>-1)s+=w.length+5;else{w.split(" ").forEach(function(p){if(p.length>3&&n.indexOf(p)>-1)s+=p.length})}});if(norm(t.t).indexOf(n)>-1)s+=4;if(s>score){score=s;best=t}});
- return score>=4?best:null}
+ var best=null,score=0,confident=false;
+ D.topics.forEach(function(t){var r=scoreTopic(t,n);if(r.s>score){score=r.s;best=t;confident=!!r.phrase}});
+ return confident&&score>=4?best:null}
+function closestTopics(q){
+ var n=norm(q),ranked=[],seen={},out=[],i;
+ D.topics.forEach(function(t){ranked.push({t:t,s:scoreTopic(t,n).s})});
+ ranked.sort(function(a,b){return b.s-a.s});
+ for(i=0;i<ranked.length&&out.length<3;i++){if(ranked[i].s>0&&!seen[ranked[i].t.id]){seen[ranked[i].t.id]=1;out.push(ranked[i].t)}}
+ ["deposit","rent","entry"].forEach(function(id){
+  if(out.length>=3)return;
+  D.topics.forEach(function(t){if(t.id===id&&!seen[id]&&out.length<3){seen[id]=1;out.push(t)}});
+ });
+ return out.slice(0,3);
+}
+function renderClosest(q){
+ var box=$("a-none");if(!box)return;
+ var near=closestTopics(q);
+ box.textContent="";
+ box.appendChild(document.createTextNode("No match yet. No exact match yet. Closest topics:"));
+ var list=document.createElement("span");list.className="near-links";
+ near.forEach(function(t){
+  var a=document.createElement("a");
+  a.href=t.url.replace("https://rentstatute.com","");
+  a.textContent=t.id==="deposit"?"Security deposits":(t.id==="rent"?"Late rent":(t.id==="entry"?"Entry notice":t.t));
+  list.appendChild(a);
+ });
+ box.appendChild(list);
+ box.appendChild(document.createTextNode(" Try a chip above, or a cite like "));
+ var cite=document.createElement("span");cite.className="mono date-nowrap";cite.textContent="41 O.S. §115";
+ box.appendChild(cite);box.appendChild(document.createTextNode("."));
+}
 var current=null;
 var shownOnce=false;
+function showIdle(){
+ var card=$("answer");if(!card)return;
+ current=null;
+ ["a-t","a-rule"].forEach(function(id){if($(id))$(id).style.display="none"});
+ if(card.querySelector(".big"))card.querySelector(".big").style.display="none";
+ if(card.querySelector(".cite"))card.querySelector(".cite").style.display="none";
+ if($("a-acts"))$("a-acts").style.display="none";
+ if($("a-v"))$("a-v").style.display="none";
+ if($("a-none")){$("a-none").classList.remove("empty");$("a-none").textContent="Ask in plain English, or tap a chip. Informational only, not legal advice."}
+ if($("a-k"))$("a-k").textContent="Ask";
+}
 function show(t){
- var card=$("answer");
+ var card=$("answer");if(!card)return;
  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!reduced&&shownOnce&&t){card.classList.remove("is-swap");requestAnimationFrame(function(){card.classList.add("is-swap")})}
  shownOnce=true;current=t;
- ["a-t","a-rule"].forEach(function(id){$(id).style.display=t?"":"none"});
- card.querySelector(".big").style.display=t?"":"none";card.querySelector(".cite").style.display=t?"":"none";$("a-acts").style.display=t?"":"none";$("a-v").style.display=t?"":"none";
- $("a-none").classList.toggle("empty",!!t);
- if(!t){$("a-k").textContent="No match";return}
+ ["a-t","a-rule"].forEach(function(id){if($(id))$(id).style.display=t?"":"none"});
+ if(card.querySelector(".big"))card.querySelector(".big").style.display=t?"":"none";
+ if(card.querySelector(".cite"))card.querySelector(".cite").style.display=t?"":"none";
+ if($("a-acts"))$("a-acts").style.display=t?"":"none";
+ if($("a-v"))$("a-v").style.display=t?"":"none";
+ if($("a-none"))$("a-none").classList.toggle("empty",!!t);
+ if(!t){$("a-k").textContent="No match yet";renderClosest(qi&&qi.value);return}
  $("a-k").textContent="Answer · "+t.cite.split(" · ")[0];$("a-t").textContent=t.t;$("a-big").textContent=t.big;$("a-small").textContent=t.small;linkTerms($("a-rule"),t.rule);
  $("a-cite").textContent=t.cite;$("a-date").textContent=t.vl+" "+t.v;$("a-v").querySelector("span").textContent=t.vl+" "+t.v;$("a-url").href=t.url;
  highlightHits(qi.value);
  var cb=$("a-calc");var calcTab=t.calc||(t.id==="m2m"?"m2m":(t.id==="violation"?"violation":null));
- if(calcTab){cb.hidden=false;cb.onclick=function(){setTab(calcTab);location.hash="calculator"}}else cb.hidden=true;
- var b=$("copy");b.classList.remove("copied");b.querySelector("span").textContent="Copy cite";
+ if(cb){if(calcTab&&$("calculator")){cb.hidden=false;cb.onclick=function(){setTab(calcTab);location.hash="calculator"}}else cb.hidden=true}
+ var b=$("copy");if(b){b.classList.remove("copied");if(b.querySelector("span"))b.querySelector("span").textContent="Copy cite"}
 }
-function run(q){show(find(q))}
-$("copy").addEventListener("click",function(){if(!current)return;var txt=current.cite+" ("+current.vl+" "+current.v+", via RentStatute: "+current.url+")";window.__lastCopied=txt;doCopy(this,txt,"Copy cite")});
-var qi=$("q"),deb;qi.addEventListener("input",function(){clearTimeout(deb);deb=setTimeout(function(){run(qi.value)},90)});
-document.querySelectorAll(".chips .chip").forEach(function(c){c.addEventListener("click",function(){qi.value=c.getAttribute("data-q");run(qi.value)})});
+function run(q){if(!norm(q)){showIdle();return}show(find(q))}
+if($("copy"))$("copy").addEventListener("click",function(){if(!current)return;var txt=current.cite+" ("+current.vl+" "+current.v+", via RentStatute: "+current.url+")";window.__lastCopied=txt;doCopy(this,txt,"Copy cite")});
+var qi=$("q"),deb;if(qi)qi.addEventListener("input",function(){clearTimeout(deb);deb=setTimeout(function(){run(qi.value)},90)});
+document.querySelectorAll(".chips .chip").forEach(function(c){c.addEventListener("click",function(){if(!qi)return;qi.value=c.getAttribute("data-q");run(qi.value)})});
 function placeAsk(){var head=document.getElementById("h1");if(!head)return;var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior="auto";var mast=document.querySelector(".mast"),jump=document.querySelector(".jump"),bars=mast?mast.getBoundingClientRect().height:0;if(jump&&getComputedStyle(jump).display!=="none"&&jump.getBoundingClientRect().height)bars+=jump.getBoundingClientRect().height;var y=head.getBoundingClientRect().top+window.scrollY-bars-16;window.scrollTo(0,Math.max(0,y));root.style.scrollBehavior=prev;}
 function focusAsk(){var q=document.getElementById("q");if(q){try{q.focus({preventScroll:true})}catch(err){q.focus()}}placeAsk();}
 document.querySelectorAll('a[href="#ask"]').forEach(function(a) {
@@ -86,7 +138,7 @@ function highlightHits(q){
   var el=$(id); if(!el) return;
   el.querySelectorAll("mark.hit").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()});
   if(!words.length) return;
-  var re=new RegExp("("+words.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")","ig");
+  var re=new RegExp("\\b("+words.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")\\w*","ig");
   var walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);
   var nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
   nodes.forEach(function(node){
@@ -102,7 +154,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="/"||e.metaKey||e.ctr
 
 /* calculator (5 clocks + clamped addMonths + .ics + copy summary) */
 var tab="deposit",lastCalc=null;
-function setTab(t,focusTab){tab=t;document.querySelectorAll("[data-tab]").forEach(function(b){var on=b.getAttribute("data-tab")===t;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;if(on&&focusTab)b.focus()});document.querySelectorAll("[data-panel]").forEach(function(p){p.hidden=p.getAttribute("data-panel")!==t});calc()}
+function setTab(t,focusTab){tab=t;document.querySelectorAll("[data-tab]").forEach(function(b){var on=b.getAttribute("data-tab")===t;b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;if(on&&focusTab)b.focus()});document.querySelectorAll("[data-panel]").forEach(function(p){p.hidden=p.getAttribute("data-panel")!==t});if($("d1"))calc()}
 document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){setTab(b.getAttribute("data-tab"))})});
 (function(){
  var list=document.querySelector(".tabs[role=tablist]");
@@ -217,18 +269,23 @@ function calc(){
  renderTimeline(points,startDate,evDate);
  var f=$("c-fill");if(f)f.style.transform="scaleX(1)";
 }
-["d1","d2","d3","r1","e1","m1","v1"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc)});
+["d1","d2","d3","r1","e1","m1","v1"].forEach(function(id){var el=$(id);if(!el)return;el.addEventListener("input",calc);el.addEventListener("change",calc)});
+(function(){
+ if(!$("d1"))return;
+ var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());var todayIso=t.toISOString().slice(0,10);
+ ["d1","d2","d3","r1","e1","m1","v1"].forEach(function(id){var e=document.getElementById(id);if(e&&e.value==="2026-12-17"){e.value=todayIso;e.dispatchEvent(new Event("input",{bubbles:true}))}});
+})();
 function icsEsc(s){return (s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
 function buildIcs(c){
  var d1=icsDay(c.date),d2=icsDay(add(c.date,1)),stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
  var desc=icsEsc(c.sub+" "+c.cite+" — Calendar math only, informational, not legal advice. Confirm on OSCN.");
  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RentStatute//OK Deadline Calculator//EN","BEGIN:VEVENT","UID:rentstatute-"+tab+"-"+d1+"@rentstatute.com","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+d1,"DTEND;VALUE=DATE:"+d2,"SUMMARY:"+icsEsc(c.title),"DESCRIPTION:"+desc,"END:VEVENT","END:VCALENDAR",""].join("\r\n");
 }
-$("c-ics").addEventListener("click",function(){if(!lastCalc||!lastCalc.date)return;var ics=buildIcs(lastCalc);window.__lastIcs=ics;
+if($("c-ics"))$("c-ics").addEventListener("click",function(){if(!lastCalc||!lastCalc.date)return;var ics=buildIcs(lastCalc);window.__lastIcs=ics;
  var blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="oklahoma-"+tab+"-deadline-"+iso(lastCalc.date)+".ics";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url)},1000);
  var b=this;b.classList.add("copied");b.querySelector("span").textContent="Downloaded .ics";clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("copied");b.querySelector("span").textContent="Download .ics"},2200)});
-$("c-copy").addEventListener("click",function(){if(!lastCalc)return;window.__lastCalcSummary=lastCalc.summary;var live=$("calc-copy-live");doCopy(this,lastCalc.summary,"Copy Summary");if(live){live.textContent="Copied";clearTimeout(this._liveT);this._liveT=setTimeout(function(){live.textContent=""},2200)}});
-$("c-print").addEventListener("click",function(){
+if($("c-copy"))$("c-copy").addEventListener("click",function(){if(!lastCalc)return;window.__lastCalcSummary=lastCalc.summary;var live=$("calc-copy-live");doCopy(this,lastCalc.summary,"Copy Summary");if(live){live.textContent="Copied";clearTimeout(this._liveT);this._liveT=setTimeout(function(){live.textContent=""},2200)}});
+if($("c-print"))$("c-print").addEventListener("click",function(){
  if(!lastCalc)return;
  fillPrintChecklist(lastCalc.rule,lastCalc.startLabel,lastCalc.points,lastCalc.deadlineLabel,lastCalc.cite,lastCalc.steps||[]);
  var box=$("print-checklist");
@@ -267,7 +324,7 @@ function bindMarks(){
  });
 }
 var pick=$("st-pick");
-D.statutes.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");b.setAttribute("data-st",s.id);b.appendChild(document.createTextNode(s.label));var sp=document.createElement("span");sp.textContent=s.cite;b.appendChild(sp);b.addEventListener("click",function(){st=s;lockedKey=null;pick.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderSt()});pick.appendChild(b)});
+if(pick)D.statutes.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i===0?"true":"false");b.setAttribute("data-st",s.id);b.appendChild(document.createTextNode(s.label));b.appendChild(document.createTextNode(" "));var sp=document.createElement("span");sp.textContent=s.cite;b.appendChild(sp);b.addEventListener("click",function(){st=s;lockedKey=null;pick.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderSt()});pick.appendChild(b)});
 function renderSt(){
  $("st-cite").textContent=st.cite;
  renderSyncedText($("st-plain").querySelector("p"),st.plain,st.pairs,"plain");
@@ -314,9 +371,20 @@ D.glossary.forEach(function(g){var d=document.createElement("div");d.className="
 var secs=["ask","calculator","statute","index","glossary","sources"].map(function(id){return $(id)});
 function spy(){var y=window.scrollY+140,cur="ask";secs.forEach(function(s){if(s&&s.getBoundingClientRect().top+window.scrollY<=y)cur=s.id});document.querySelectorAll("#railnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)})}
 window.addEventListener("scroll",spy,{passive:true});
-document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener("click",function(){$("jumpd").open=false})});
-run(qi.value);
-function bootBelowFold(){calc();renderSt();renderIndex();renderGloss()}
+document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener("click",function(){if($("jumpd"))$("jumpd").open=false})});
+(function(){
+ var btn=$("flip-131"),card=$("flip-card");
+ if(!btn||!card)return;
+ function setFlip(on){
+  card.classList.toggle("is-flipped",on);
+  btn.setAttribute("aria-pressed",on?"true":"false");
+  btn.textContent=on?"Show plain English":"Show exact §131 statute";
+  card.querySelectorAll("mark.sync").forEach(function(m){m.classList.toggle("lit",on)});
+ }
+ btn.addEventListener("click",function(){setFlip(btn.getAttribute("aria-pressed")!=="true")});
+})();
+if(qi)run(qi.value);
+function bootBelowFold(){if($("d1"))calc();if($("st-pick"))renderSt();renderIndex();renderGloss()}
 if(document.readyState==="complete")bootBelowFold();
 else window.addEventListener("load",bootBelowFold);
 function bindHubUpdates(){

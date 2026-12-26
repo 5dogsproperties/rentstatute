@@ -413,13 +413,28 @@ document.querySelectorAll(".jump nav a").forEach(function(a){a.addEventListener(
 (function(){
  var btn=$("flip-131"),card=$("flip-card");
  if(!btn||!card)return;
+ var inner=card.querySelector(".flip-inner");
+ function activeFace(){
+  return card.classList.contains("is-flipped")?card.querySelector(".flip-statute"):card.querySelector(".flip-plain");
+ }
+ function syncFlipHeight(){
+  if(!inner)return;
+  var face=activeFace();
+  if(!face)return;
+  inner.style.height="auto";
+  inner.style.height=Math.ceil(face.getBoundingClientRect().height)+"px";
+ }
  function setFlip(on){
   card.classList.toggle("is-flipped",on);
   btn.setAttribute("aria-pressed",on?"true":"false");
   btn.textContent=on?"Show plain English":"Show exact §131 statute";
   card.querySelectorAll("mark.sync").forEach(function(m){m.classList.toggle("lit",on)});
+  syncFlipHeight();
  }
  btn.addEventListener("click",function(){setFlip(btn.getAttribute("aria-pressed")!=="true")});
+ syncFlipHeight();
+ window.addEventListener("resize",syncFlipHeight);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncFlipHeight);
 })();
 function bootAsk(){ensureAsk()}
 function scheduleAsk(){requestAnimationFrame(function(){requestAnimationFrame(bootAsk)})}

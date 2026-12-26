@@ -550,11 +550,15 @@ input, select, textarea { font-size: 16px; }
 .flip-card { perspective: 900px; margin-top: .45rem; }
 .flip-inner {
   display: grid;
+  align-items: start;
+  position: relative;
   transform-style: preserve-3d;
   transition: transform .45s ease;
 }
 .flip-face {
   grid-area: 1 / 1;
+  align-self: start;
+  height: auto;
   backface-visibility: hidden;
   background: var(--card, #fff);
   border: 1px solid var(--line, #E2DCD0);
@@ -563,6 +567,15 @@ input, select, textarea { font-size: 16px; }
   box-shadow: var(--shadow, 0 8px 24px -12px rgba(20,28,24,.14));
 }
 .flip-statute { transform: rotateY(180deg); }
+.flip-card:not(.is-flipped) .flip-statute,
+.flip-card.is-flipped .flip-plain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  pointer-events: none;
+}
 .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
 .flip-k {
   margin: 0 0 .4rem;
@@ -736,4 +749,39 @@ input, select, textarea { font-size: 16px; }
   .timeline-fill { background: #7fc8a0; }
   .steps li::before { background: #7fc8a0; color: #0f1512; }
   .waitlist-form input[aria-invalid="true"] { background: #2a2416; border-color: #e0b45a; }
+}
+
+/* Post-wave polish: flip card sizes to the visible face; 44px home links;
+   topic-page TOC summary spacing; wrapping metadata badge radius. */
+.flip-face > :last-child { margin-bottom: 0; }
+.example a,
+.waitlist-fallback a,
+.hero-hub-link a,
+.site-footer a,
+footer.site a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.35rem;
+  box-sizing: border-box;
+}
+.toc-m summary {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+.toc-m summary::after {
+  flex: 0 0 auto;
+  margin-left: 0.75rem;
+}
+@media (max-width: 760px) {
+  .badge {
+    border-radius: 12px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-width: 100%;
+  }
 }
